@@ -4,6 +4,10 @@ An offline Ethernet PCAP inspector with bounded binary parsing, IPv4/IPv6 transp
 
 ![Capture workbench](docs/workbench.png)
 
+## Interface
+
+A compact packet table sits above decoded fields and the hex/ASCII view. Protocol tints distinguish packet types, and the selected row stays highlighted. Click a row or its Inspect button to inspect it. Capture details contains arrival activity, conversations, and the metadata export; applying a conversation filter returns to the packet list.
+
 ## Run
 
 Python 3.10+, no dependencies or build step:

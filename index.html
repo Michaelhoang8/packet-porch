@@ -8,14 +8,14 @@
   </head>
   <body>
     <header>
-      <a href="#" class="brand">▥ packet porch</a><span>OFFLINE CAPTURE INSPECTION</span
+      <h1>Packet Porch</h1>
+      <button id="details-open" disabled>Capture details</button
       ><label class="file">Open PCAP<input id="file" type="file" accept=".pcap,.cap,.dmp" /></label>
     </header>
     <main>
       <div class="capture-heading">
         <div>
-          <p class="eyebrow">TRAFFIC, WITH CONTEXT.</p>
-          <h1 id="capture-name">No capture loaded</h1>
+          <h2 id="capture-name">No capture loaded</h2>
           <p id="format" class="hint"></p>
         </div>
         <div class="buttons">
@@ -26,18 +26,7 @@
       <p id="status" role="status" aria-live="polite"></p>
       <section id="workspace" hidden>
         <div id="stats" class="stats"></div>
-        <section class="activity">
-          <div class="section-heading">
-            <h2>Arrival profile</h2>
-            <span>WIRE BYTES PER TIME BIN · ALL PACKETS</span>
-          </div>
-          <svg
-            id="timeline"
-            viewBox="0 0 1000 110"
-            role="img"
-            aria-label="Capture byte activity over time"
-          ></svg>
-        </section>
+
         <div class="filters">
           <label
             >Protocol<select id="protocol">
@@ -89,41 +78,55 @@
             </div>
           </div>
         </section>
-        <details>
-          <summary>Conversations / bidirectional endpoint pairs</summary>
-          <p class="hint">
-            Repeated sequence ranges are a diagnostic clue, not a retransmission verdict. No stream
-            or fragment reassembly is performed.
-          </p>
-          <div class="table-scroll">
-            <table>
-              <thead>
-                <tr>
-                  <th>Protocol</th>
-                  <th>Endpoints</th>
-                  <th>Packets</th>
-                  <th>Wire bytes</th>
-                  <th>Repeated ranges</th>
-                  <th></th>
-                </tr>
-              </thead>
-              <tbody id="flows"></tbody>
-            </table>
-          </div>
-          <p id="flow-count" class="hint"></p>
-        </details>
-        <div class="export-row">
-          <button id="report">Export complete metadata JSON</button>
-          <p class="hint">
-            The JSON contains packet metadata and diagnostics; raw captured bytes stay in the PCAP.
-          </p>
-        </div>
       </section>
-      <footer>
-        <span>PCAP 2.4 / ETHERNET / IPv4 + IPv6</span
-        ><span>Local parsing. No network capture. No uploads.</span>
-      </footer>
     </main>
+    <dialog id="details-panel" aria-label="Capture details">
+      <div class="dialog-heading">
+        <h2>Capture details</h2>
+        <button id="details-close">Close</button>
+      </div>
+      <section class="activity">
+        <div class="section-heading">
+          <h2>Arrival profile</h2>
+          <span>WIRE BYTES PER TIME BIN · ALL PACKETS</span>
+        </div>
+        <svg
+          id="timeline"
+          viewBox="0 0 1000 110"
+          role="img"
+          aria-label="Capture byte activity over time"
+        ></svg>
+      </section>
+      <details>
+        <summary>Conversations / bidirectional endpoint pairs</summary>
+        <p class="hint">
+          Repeated sequence ranges are a diagnostic clue, not a retransmission verdict. No stream or
+          fragment reassembly is performed.
+        </p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Protocol</th>
+                <th>Endpoints</th>
+                <th>Packets</th>
+                <th>Wire bytes</th>
+                <th>Repeated ranges</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="flows"></tbody>
+          </table>
+        </div>
+        <p id="flow-count" class="hint"></p>
+      </details>
+      <div class="export-row">
+        <button id="report">Export complete metadata JSON</button>
+        <p class="hint">
+          The JSON contains packet metadata and diagnostics; raw captured bytes stay in the PCAP.
+        </p>
+      </div>
+    </dialog>
     <script type="module" src="app.js"></script>
   </body>
 </html>

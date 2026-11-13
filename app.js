@@ -37,6 +37,8 @@ function endpoint(ip, port) {
 }
 function inspect(id) {
   selected = id;
+  for (const row of $('packets').children)
+    row.classList.toggle('selected', Number(row.dataset.packet) === id);
   const p = capture.packets.find((p) => p.id === id);
   if (!p) {
     $('fields').replaceChildren();
@@ -106,6 +108,12 @@ function packets() {
         ]
           .filter(Boolean)
           .join(' · ');
+      row.addEventListener('click', (event) => {
+        if (!event.target.closest('button')) inspect(p.id);
+      });
+      row.dataset.packet = p.id;
+      row.dataset.protocol = p.protocol;
+      row.classList.toggle('selected', p.id === selected);
       for (const value of [
         p.id,
         p.relativeMs.toFixed(3),
@@ -215,6 +223,7 @@ function render(name, milliseconds) {
         `Filter ${flow.protocol} conversation ${flow.endpoints.join(' and ')}`,
       );
       button.addEventListener('click', () => {
+        $('details-panel').close();
         flowFilter = flow.key;
         $('protocol').value = 'all';
         $('filter').value = '';
@@ -230,6 +239,7 @@ function render(name, milliseconds) {
   $('flow-count').textContent =
     `Showing ${Math.min(capture.flows.length, 100)} of ${capture.flows.length} conversations. JSON includes all.`;
   $('workspace').hidden = false;
+  $('details-open').disabled = false;
   status(
     `Parsed in ${milliseconds.toFixed(1)} ms · ${s.diagnostics} packets with decoder diagnostics · ${s.outOfOrder} backward timestamp transitions.`,
   );
@@ -327,3 +337,6 @@ $('file').addEventListener('change', async () => {
   }
 });
 load(demoCapture(), 'Synthetic network study.pcap');
+
+$('details-open').onclick = () => $('details-panel').showModal();
+$('details-close').onclick = () => $('details-panel').close();
