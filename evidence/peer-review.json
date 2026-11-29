@@ -1,0 +1,30 @@
+{
+  "reviewed_at": "2026-11-29",
+  "reviewer": "Independent analytics_engineering peer agent",
+  "scope": "Read-only container/TCP source review and independently executed Node boundary probes; no browser interactions or source edits by reviewer.",
+  "outcome": "Pass within documented observational TCP scope after fixes.",
+  "resolved_findings": [
+    {
+      "issue": "A fully captured data segment followed by a truncated overlapping observation retained an unambiguous ACK elapsed sample.",
+      "fix": "Track declared pending sequence intervals even for truncated observations and invalidate overlap attribution in either order.",
+      "peer_recheck": "Full-then-truncated and truncated-then-full both produce no ACK elapsed sample."
+    },
+    {
+      "issue": "A late final ACK could change RESET back to ESTABLISHED.",
+      "fix": "Handshake transitions guard terminal RESET/CLOSED states.",
+      "peer_recheck": "RESET survives the delayed final ACK."
+    },
+    {
+      "issue": "Mixed equal/conflicting overlapping bytes omitted equal-byte counts.",
+      "fix": "Account for identical bytes independently of conflict event selection.",
+      "peer_recheck": "abc/aXc counts two identical bytes and one conflicting byte."
+    }
+  ],
+  "review_correction": {
+    "initial_suggestion": "Require final ACK sequence to equal ISN+1.",
+    "correction": "This would reject acceptable in-window observations, including captures missing data. The final recognizer instead checks sequence start against the observed SYN/ACK receive window and does not claim receiver acceptance.",
+    "peer_recheck": "In-window seq9999 accepted; clearly out-of-window seq0x80000000 excluded for the test's ISN100/window32768."
+  },
+  "additional_review": "Rational timestamp handling and independent source-oracle scope looked sound.",
+  "limits": "Not a formal proof or exhaustive TCP implementation review; no production-network accuracy claim."
+}

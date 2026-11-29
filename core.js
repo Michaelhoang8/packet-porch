@@ -143,6 +143,9 @@ export function decodeFrame(bytes) {
       const header = (bytes[offset + 12] >>> 4) * 4;
       if (header < 20 || offset + header > end) throw Error('Invalid TCP header length.');
       need(offset, header, 'TCP options');
+      out.transportOffset = offset;
+      out.payloadOffset = offset + header;
+      out.capturedPayloadBytes = Math.max(0, available - offset - header);
       out.sourcePort = view.getUint16(offset);
       out.destinationPort = view.getUint16(offset + 2);
       const flags = bytes[offset + 13];

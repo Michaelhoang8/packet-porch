@@ -3,130 +3,180 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Packet Porch</title>
+    <meta name="theme-color" content="#111a23" />
+    <title>Packet Porch — Capture inspection</title>
     <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
   </head>
   <body>
-    <header>
-      <h1>Packet Porch</h1>
-      <button id="details-open" disabled>Capture details</button
-      ><label class="file">Open PCAP<input id="file" type="file" accept=".pcap,.cap,.dmp" /></label>
+    <header class="topbar">
+      <a class="brand" href="/"><span aria-hidden="true" class="brand-mark">▥</span>Packet Porch</a
+      ><span class="local">Offline capture inspector</span>
+      <nav>
+        <button id="sample">Open local capture</button
+        ><label class="open-file"
+          >Open file<input
+            id="file"
+            type="file"
+            accept=".pcap,.pcapng,application/octet-stream" /></label
+        ><button id="export" disabled>Export report</button>
+      </nav>
     </header>
-    <main>
-      <div class="capture-heading">
-        <div>
-          <h2 id="capture-name">No capture loaded</h2>
-          <p id="format" class="hint"></p>
-        </div>
-        <div class="buttons">
-          <button id="demo">Load sample</button><button id="sample">Download sample PCAP</button
-          ><button id="cancel" disabled>Cancel parse</button>
-        </div>
+    <div class="capture-bar">
+      <div>
+        <span class="capture-led" aria-hidden="true"></span
+        ><strong id="capture-name">No capture loaded</strong><span id="capture-format"></span>
       </div>
-      <p id="status" role="status" aria-live="polite"></p>
-      <section id="workspace" hidden>
-        <div id="stats" class="stats"></div>
-
-        <div class="filters">
-          <label
-            >Protocol<select id="protocol">
-              <option value="all">All protocols</option>
+      <span id="capture-size"></span><button id="cancel" hidden>Cancel read</button>
+    </div>
+    <p class="status" id="status" role="status">
+      Open a PCAP or PCAPNG file, or inspect the included controlled capture.
+    </p>
+    <main class="workbench">
+      <aside class="connections" aria-label="Capture connections">
+        <div class="rail-heading">
+          <h1>Connections</h1>
+          <span id="connection-count">0</span>
+        </div>
+        <label class="search"
+          ><span class="sr-only">Filter connections</span
+          ><input id="search" placeholder="Address or port" autocomplete="off" /></label
+        ><button id="all-packets" class="all-packets">
+          All packets<span id="total-packets">0</span>
+        </button>
+        <div id="connection-list"></div>
+        <div class="capture-summary" id="capture-summary"></div>
+        <button id="capture-details">Capture metadata</button>
+      </aside>
+      <section class="analysis" aria-label="Packet analysis">
+        <div class="connection-heading">
+          <div>
+            <p id="connection-label">Capture</p>
+            <h2 id="connection-title">Select a connection</h2>
+          </div>
+          <span id="connection-state"></span>
+        </div>
+        <div class="time-strip">
+          <div id="time-labels"></div>
+          <svg
+            id="time-ruler"
+            viewBox="0 0 900 32"
+            role="img"
+            aria-label="Packet events over capture time"
+          ></svg>
+        </div>
+        <div class="view-toolbar">
+          <div class="view-tabs" role="group" aria-label="Analysis view">
+            <button data-view="sequence" aria-pressed="true">Sequence</button
+            ><button data-view="packets" aria-pressed="false">Packets</button
+            ><button data-view="stream" aria-pressed="false">Observed bytes</button>
+          </div>
+          <label class="packet-filter"
+            ><span class="sr-only">Filter packets</span
+            ><select id="packet-filter">
+              <option value="all">All packets</option>
+              <option value="evidence">With evidence</option>
+              <option value="data">With payload</option>
             </select></label
-          ><label class="search"
-            >Endpoint or port<input
-              id="filter"
-              type="search"
-              placeholder="192.0.2.10, 443, TCP…" /></label
-          ><label class="check"><input id="warnings" type="checkbox" /> Diagnostics only</label
-          ><button id="clear">Clear filters</button><button id="csv">Export filtered CSV</button>
+          >
         </div>
-        <p id="flow-filter" class="hint"></p>
-        <div class="table-scroll">
-          <table>
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>Time / ms</th>
-                <th>Protocol</th>
-                <th>Source</th>
-                <th>Destination</th>
-                <th>Bytes / cap : wire</th>
-                <th>Notes</th>
-                <th></th>
-              </tr>
-            </thead>
-            <tbody id="packets"></tbody>
-          </table>
-        </div>
-        <div class="pagination">
-          <p id="page-info" class="hint"></p>
-          <div class="buttons">
-            <button id="previous">Previous</button><button id="next">Next</button>
+        <div id="sequence-view">
+          <div class="lane-head">
+            <span id="lane-a">Endpoint A</span><span id="lane-b">Endpoint B</span>
+          </div>
+          <div class="ladder-wrap">
+            <svg
+              id="ladder"
+              viewBox="0 0 900 420"
+              role="img"
+              aria-label="Selected connection packet sequence"
+            ></svg>
           </div>
         </div>
-        <section class="inspector">
-          <div class="section-heading">
-            <h2 id="packet-title">Packet inspector</h2>
-            <span>CAPTURE ORDER IS PRESERVED</span>
+        <div id="packets-view" hidden>
+          <div class="packet-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>No.</th>
+                  <th>Time / ms</th>
+                  <th>Source</th>
+                  <th>Destination</th>
+                  <th>Protocol</th>
+                  <th>Bytes</th>
+                  <th>Flags</th>
+                </tr>
+              </thead>
+              <tbody id="packet-rows"></tbody>
+            </table>
           </div>
-          <div class="inspection">
-            <dl id="fields"></dl>
+        </div>
+        <div id="stream-view" hidden>
+          <div class="stream-controls">
+            <label
+              >Direction<select id="stream-direction">
+                <option value="0">Endpoint A to B</option>
+                <option value="1">Endpoint B to A</option>
+              </select></label
+            ><button id="stream-download" disabled>Export observed bytes</button>
+          </div>
+          <p id="stream-status"></p>
+          <pre id="stream-preview"></pre>
+        </div>
+        <div class="paging">
+          <span id="page-info">0 packets</span>
+          <div>
+            <button id="previous" disabled>Previous</button><button id="next" disabled>Next</button
+            ><button id="csv" disabled>CSV</button>
+          </div>
+        </div>
+        <section class="byte-panel" aria-label="Selected packet bytes">
+          <div class="byte-heading">
+            <h2 id="packet-title">Packet bytes</h2>
             <div>
-              <p class="hint">First 128 captured bytes · hex / ASCII</p>
-              <pre id="hex" tabindex="0"></pre>
-              <p id="diagnostics" class="diagnostics"></p>
+              <button data-region="frame" aria-pressed="true">Frame</button
+              ><button data-region="tcp" aria-pressed="false">TCP header</button
+              ><button data-region="payload" aria-pressed="false">Payload</button>
+            </div>
+          </div>
+          <div class="packet-fields" id="packet-fields"></div>
+          <div class="hex-scroll"><div id="hex" class="hex"></div></div>
+          <div class="byte-paging">
+            <span id="byte-range"></span>
+            <div>
+              <button id="byte-previous" disabled>Previous bytes</button
+              ><button id="byte-next" disabled>Next bytes</button>
             </div>
           </div>
         </section>
       </section>
+      <aside class="evidence" aria-label="Connection evidence">
+        <div class="rail-heading">
+          <h2>Evidence</h2>
+          <span id="event-count">0</span>
+        </div>
+        <div id="event-list"></div>
+        <div class="elapsed-panel">
+          <h3>ACK elapsed</h3>
+          <p id="elapsed-value">—</p>
+          <p id="elapsed-note">No unambiguous sample selected.</p>
+        </div>
+        <p class="scope-note">
+          Observed capture order. Gaps and repeated bytes do not establish network loss.
+        </p>
+      </aside>
     </main>
-    <dialog id="details-panel" aria-label="Capture details">
-      <div class="dialog-heading">
-        <h2>Capture details</h2>
-        <button id="details-close">Close</button>
+    <footer>
+      <span id="source-note">Captures stay in this browser.</span
+      ><span>PCAP / PCAPNG · 8 MB / 10,000 packets</span>
+    </footer>
+    <dialog id="metadata">
+      <div class="dialog-head">
+        <h2>Capture metadata</h2>
+        <button id="metadata-close" aria-label="Close capture metadata">×</button>
       </div>
-      <section class="activity">
-        <div class="section-heading">
-          <h2>Arrival profile</h2>
-          <span>WIRE BYTES PER TIME BIN · ALL PACKETS</span>
-        </div>
-        <svg
-          id="timeline"
-          viewBox="0 0 1000 110"
-          role="img"
-          aria-label="Capture byte activity over time"
-        ></svg>
-      </section>
-      <details>
-        <summary>Conversations / bidirectional endpoint pairs</summary>
-        <p class="hint">
-          Repeated sequence ranges are a diagnostic clue, not a retransmission verdict. No stream or
-          fragment reassembly is performed.
-        </p>
-        <div class="table-scroll">
-          <table>
-            <thead>
-              <tr>
-                <th>Protocol</th>
-                <th>Endpoints</th>
-                <th>Packets</th>
-                <th>Wire bytes</th>
-                <th>Repeated ranges</th>
-                <th></th>
-              </tr>
-            </thead>
-            <tbody id="flows"></tbody>
-          </table>
-        </div>
-        <p id="flow-count" class="hint"></p>
-      </details>
-      <div class="export-row">
-        <button id="report">Export complete metadata JSON</button>
-        <p class="hint">
-          The JSON contains packet metadata and diagnostics; raw captured bytes stay in the PCAP.
-        </p>
-      </div>
+      <dl id="metadata-fields"></dl>
+      <p id="metadata-notices"></p>
     </dialog>
-    <script type="module" src="app.js"></script>
   </body>
 </html>

@@ -1,0 +1,19 @@
+{
+  "verified_at": "2026-11-29",
+  "employer": "Tailscale",
+  "title": "Software Engineer, Networking (Dataplane)",
+  "location": "Remote (Canada)",
+  "url": "https://job-boards.greenhouse.io/tailscale/jobs/4732874005",
+  "status": "Official employer page rendered with responsibilities and application on verification date; future availability may change.",
+  "level": "Stretch reference: significant networking software/diagnosis experience; no numerical years requirement invented.",
+  "source_summary": "The role develops client networking software, investigates connectivity issues, applies protocol knowledge and evaluates performance and reliability. It asks significant networking experience, low-level language proficiency and concurrency skills. Routing, VPNs, IP address management and NAT traversal are relevant areas.",
+  "mapping": [
+    {"responsibility": "Diagnose networking issues", "evidence": "Packet ladder, exact source bytes, zero-window/reset/overlap evidence and conservative interpretations."},
+    {"responsibility": "Test/document networking code", "evidence": "Container/TCP boundary tests, actual independent TShark reconciliation, protocol/runbook docs."},
+    {"responsibility": "Security-conscious implementation", "evidence": "Bounded parsing/work, escaped strings, isolated traffic generation."},
+    {"responsibility": "Evaluate reliability across platforms", "evidence": "Linux/Windows core CI and actual Linux capture; only explicit environments claimed."}
+  ],
+  "project_choices_not_job_requirements": ["Browser JavaScript inspector", "PCAPNG", "Python/TShark oracle", "Original loopback corpus"],
+  "not_demonstrated": ["Tailscale/WireGuard implementation", "Routing/NAT traversal", "Production distributed networking", "Customer escalation experience", "Go/C/C++/Rust proficiency from this project", "All hardware/platform coverage"],
+  "eligibility": "No applicant eligibility or employer endorsement claim; consult current official terms."
+}

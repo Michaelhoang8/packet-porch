@@ -1,0 +1,6 @@
+.git
+node_modules
+runtime
+docs
+assets
+__pycache__

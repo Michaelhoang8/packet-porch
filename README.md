@@ -1,70 +1,76 @@
 # Packet Porch
 
-An offline Ethernet PCAP inspector with bounded binary parsing, IPv4/IPv6 transport metadata, bidirectional conversation summaries, diagnostic filters, a byte inspector, and portable CSV/JSON reports.
+An offline PCAP/PCAPNG workbench for inspecting TCP conversations, exact packet evidence and observed payload bytes. Repeated bytes are not automatically retransmissions, sequence gaps are not automatically network loss, and capture-to-ACK elapsed time is not pure network RTT.
 
-![Capture workbench](docs/workbench.png)
+![Running app: connection sequence and packet bytes](docs/screenshots/sequence.jpg)
 
-## Interface
-
-A compact packet table sits above decoded fields and the hex/ASCII view. Protocol tints distinguish packet types, and the selected row stays highlighted. Click a row or its Inspect button to inspect it. Capture details contains arrival activity, conversations, and the metadata export; applying a conversation filter returns to the packet list.
-
-## Run
-
-Python 3.10+, no dependencies or build step:
+## Use it
 
 ```sh
 python run.py
 ```
 
-Open http://127.0.0.1:8000. Parsing runs in a browser worker. The loopback server serves only six static assets; it does not receive captures or sniff any interface.
+Open <http://127.0.0.1:8000>. Python 3.10+; no application dependencies or build step. The initial capture contains genuine TCP traffic generated inside an isolated Linux container. Opening another capture reads it in a browser worker; there is no upload endpoint or interface sniffing in the app.
 
-## Inspect a capture
+- Select a connection, then a packet in the sequence diagram or table.
+- Select evidence to jump to its exact packet and contributing packet IDs.
+- Inspect TCP header/payload regions in the paged hex/ASCII view.
+- Use **Observed bytes** to reconstruct one direction. Export is refused for holes, conflicting bytes, truncation or incomplete analysis.
+- Export source-hash-bound JSON, or CSV for the current packet filter. Invalid/cancelled replacements preserve the loaded capture.
 
-- Open a classic PCAP, or use the included [synthetic sample](docs/sample.pcap). The sample includes TCP exchange metadata, one repeated data sequence range, IPv4/IPv6 UDP, a VLAN, an IPv4 fragment, a truncated TCP capture, and ICMP. It uses documentation-only IP addresses and synthetic payload bytes.
-- Filter by protocol, endpoint/port text, decoder diagnostics, or a conversation. The packet table pages through 50 rows at a time without dropping records.
-- Inspect a packet's exact timestamp, endpoints, flags, sequence/ACK values, VLANs, declared payload size, and the first 128 captured bytes in hex/ASCII.
-- View the whole capture's byte activity and bidirectional conversations. The conversation table shows the top 100 by packet count; metadata JSON retains all.
-- Export every filtered packet to CSV, or the complete metadata report to JSON. JSON excludes raw bytes; keep the PCAP for the source evidence.
-- Cancel an in-progress parse. Invalid or cancelled replacements preserve the previously loaded capture.
+## Running-app views
 
-## Supported format and limits
+| Flow control | Reconstructed payload |
+| --- | --- |
+| ![Actual zero-window observation](docs/screenshots/zero-window.jpg) | ![Actual observed stream bytes](docs/screenshots/observed-bytes.jpg) |
 
-Classic **PCAP 2.4**, plain Ethernet **LINKTYPE 1**, both byte orders, and microsecond/nanosecond timestamps are supported. Files are capped at 8 MB and 10,000 packets; snaplen and original frame length are capped at 16 MB. PCAPNG, other link types, extended link-type/FCS flags, and older PCAP variants are rejected with an explanation.
+| Connection reset | Narrow layout |
+| --- | --- |
+| ![Reset evidence at packet 989](docs/screenshots/reset.jpg) | ![Running app at a narrow viewport](docs/screenshots/mobile.jpg) |
 
-Record timestamps are retained as exact decimal nanosecond strings using BigInt arithmetic. Relative times and activity-chart positions use floating-point milliseconds. Capture order remains unchanged; the summary counts backward timestamp transitions and uses the earliest/latest timestamps for duration.
+[Capture metadata](docs/screenshots/metadata.jpg) · [Screenshot provenance](docs/PROVENANCE.md). Screenshots depict the running application. The earlier [workbench image](docs/workbench.png) and [13-record sample](docs/sample.pcap) remain historical artifacts; the sample is synthetic and labeled separately in the app.
 
-Container errors such as invalid magic, impossible lengths, invalid timestamp fractions, or truncated record bodies reject the capture. Malformed or truncated **packet headers** produce per-packet diagnostics while preserving the remaining records.
+## Actual capture and independent verification
 
-## Decoding and interpretation
+The trace was captured on 2026-11-29 using tcpdump 4.99.6 in Docker with `--network none`, listening only to container loopback ports 42101–42103. Scenarios: ordinary transfer, a receiver delaying reads with a small receive buffer, and an intentional local reset. All payloads are public literals generated by this project; no unrelated or external traffic was collected.
 
-- Ethernet source/destination MACs and up to four 802.1Q/802.1ad VLAN tags.
-- IPv4 header length, total length, addresses, TTL, fragment flags/offset, and header checksum. Ethernet padding cannot be mistaken for IP transport data.
-- IPv6 addresses and hop limit, plus bounded traversal of hop-by-hop, routing, destination, fragment, and AH headers (maximum eight extensions). This traversal does not interpret every option's semantics. ESP is identified but not decrypted; jumbograms are unsupported.
-- TCP ports, 32-bit sequence/ACK values, eight common flags, window, and declared payload length; UDP ports/length; ICMP/ICMPv6 type/code. ARP is identified by EtherType without decoding its body.
-- Fragmented datagrams are not reassembled and do not receive fabricated transport ports. Atomic IPv6 fragment headers can continue to transport decoding.
+| Measured result | Retained evidence |
+| --- | --- |
+| 989 packets, 3 TCP connections, 536,517 captured bytes | [Capture provenance](captures/provenance.json) |
+| 3 zero windows: packets 25, 27, 31; 1 RST: packet 989 | [TShark reconciliation](evidence/tshark-reconciliation.json) |
+| 485 capture-to-ACK samples agree with TShark | Same reconciliation; no real-world accuracy claim |
+| 196,608-byte and 274,432-byte transfers match sender/receiver SHA-256 | Independent Python reconstruction from TShark fields |
 
-Conversations group by protocol and unordered endpoint pair. When transport ports are unavailable, IP-only records form a separate pair; this is not a complete five-tuple reconstruction. VLAN identity is not included in the conversation key. Transport checksums, application protocols, TCP stream reconstruction, retransmission recovery, packet loss, and round-trip latency are not inferred.
+TShark 4.6.9 supplies expected packet metadata, stream partitions and timing. Separate Python sequence-byte reconstruction compares payloads against sender hashes; it does not import the app parser. All 989 timestamps, lengths, addresses, ports, sequence/ACK values, flags and windows agree. Source PCAPNG: 570,240 bytes, SHA-256 `9d4bbd89e3f84b0909196d8405146a2e626c9aff190c06806e40c05d6d70297f`.
 
-The repeated-range diagnostic flags a later fully captured TCP data segment with the same direction, sequence number, and declared payload length. It excludes ACK-only and truncated data. It does not compare payloads, track sequence epochs/wraparound, or establish retransmission: repeated capture observations and connection reuse can produce the same signal. IPv4 checksum diagnostics also require context because capture offload can affect observed checksums.
+The corpus demonstrates flow control and reset observations. Conflicting overlap, gaps, wraparound, malformed files and exhausted budgets use explicitly constructed test fixtures. This is not a representative production traffic benchmark.
 
-## Architecture and verification
+## Engineering scope
 
-`core.js` contains the independent binary parser and aggregations. `demo.js` generates deterministic valid container records and synthetic network headers, with intentionally diagnostic cases. The worker isolates parsing; the UI keeps the original byte buffer for inspection and uses revision checks to reject stale file reads/results.
+- **Containers:** original classic PCAP 2.4 API/tests preserved; PCAPNG 1.0 sections in both byte orders, section-local interfaces, Enhanced/Simple Packet Blocks, timestamp resolution and signed offsets. Exact rational timestamps preserve binary/sub-nanosecond resolutions. Untimed blocks stay untimed.
+- **Decoding:** Ethernet/VLAN, IPv4/IPv6, TCP/UDP, ICMP metadata; PCAPNG also accepts Linux cooked v1/v2 and raw IP. Fragmented datagrams are not reassembled. Unknown link types retain bytes with an explicit undecoded result.
+- **TCP:** epochs separated by section/interface/VLAN; SYN/FIN sequence consumption; nearest-reference 32-bit unwrap; negotiated window scale; byte-for-byte overlaps; coverage gaps; handshake/reset/close observations; conservative ACK elapsed samples.
+- **Bounds:** 8 MiB input, 10,000 packets, 50,000 blocks, 64 sections, 1,024 interfaces and options per block, 2,000,000 overlap comparisons. Exhaustion disables affected stream exports.
+- **Presentation:** connection rail, time ruler, message ladder, source bytes and evidence navigation. Escaped text, cancellable workers and revision checks. No third-party fonts, scripts or analytics.
 
-Node.js 22+ is needed for development checks:
+No TCP implementation, VPN, WireGuard, NAT traversal, decryption, application-protocol decoder, transport checksum validation, packet replay or network monitoring service is claimed. [Architecture and interpretation limits](docs/ARCHITECTURE.md).
+
+## Job reference
+
+The live [Tailscale Software Engineer, Networking (Dataplane), Remote Canada](https://job-boards.greenhouse.io/tailscale/jobs/4732874005) posting was verified 2026-11-29. Networking diagnosis, protocol reasoning, reliability and documented testing informed this rebuild. The role asks significant networking experience and low-level language proficiency; it is a **stretch reference**, not evidence that this JavaScript/Python project covers the whole role. [Scope mapping](docs/job-source.json) · [Interview guide](docs/INTERVIEW.md).
+
+## Verify
 
 ```sh
 npm test
 npm run check
-python -m unittest discover -s tests -p "test_*.py"
+python -m unittest discover -s tests -p "test_*.py" -v
+docker build -f capture/Dockerfile -t packet-porch-capture:4.6.9 .
+python scripts/verify_capture.py
 ```
 
-12 JavaScript tests cover all four PCAP format variants, exact timestamps, TCP fields, bidirectional aggregation, timestamp disorder, IPv6 extensions/fragments, VLANs, transport read boundaries, repeated-range exclusions, a known checksum vector, corrupt metadata, packet limits, empty/sliced buffers, 300 malformed frames, immutability, and CSV output. A Python integration test checks static assets, HEAD, Host validation, and rejection of source/config paths. CI runs Linux and Windows checks.
+40 Node tests include 12 original classic-PCAP checks, 9 PCAPNG checks, 17 TCP checks and 2 actual worker-transport checks. The HTTP test verifies allowlisted assets, loopback Host handling, HEAD, CSP and source-path rejection. The independent oracle uses the committed capture, requires no capture capability and runs without network access.
 
-Browser validation covers diagnostic and conversation filters, truncated-header inspection, sample PCAP download/reload, and reports. An independent Python struct parser verified all 13 downloaded records, exact timestamps, 684 captured/704 reported wire bytes, IPv4 checksums, and filtered CSV packet IDs 5/11/12.
+CI runs Node 22/24 on Linux and Node 24 on Windows, Docker/TShark reconciliation, and a pinned Chromium regression runner that saves downloads, screenshots and actual WebM recording as workflow artifacts. The browser runner is configured separately from local CUA review; consult workflow results for execution status. It checks source/payload hashes, evidence navigation, cancellation, malicious-looking interface names and 390/768/1440px layouts. [Runbook](docs/RUNBOOK.md) · [Threat model](docs/THREAT-MODEL.md).
 
-## Format references
-
-- [libpcap savefile specification](https://github.com/the-tcpdump-group/libpcap/blob/master/pcap-savefile.manfile.in)
-- [RFC 791: IPv4](https://www.rfc-editor.org/rfc/rfc791)
-- [RFC 8200: IPv6](https://www.rfc-editor.org/rfc/rfc8200)
+Original source and generated traffic are [MIT licensed](LICENSE). Dependencies retain upstream licenses; no TShark/tcpdump binaries are vendored.

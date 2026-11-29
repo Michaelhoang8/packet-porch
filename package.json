@@ -1,11 +1,12 @@
 {
   "name": "packet-porch",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "scripts": {
     "test": "node --test",
-    "check": "node --check core.js && node --check worker.js && node --check demo.js && node --check app.js"
+    "check": "node --check core.js && node --check container.js && node --check tcp.js && node --check worker.js && node --check demo.js && node --check app.js && node --check scripts/analyze.mjs",
+    "verify:capture": "python scripts/verify_capture.py"
   },
   "engines": {
     "node": ">=22"

@@ -1,0 +1,16 @@
+* text=auto eol=lf
+*.js text eol=lf
+*.mjs text eol=lf
+*.py text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.pcap -text
+*.pcapng -text
+*.png -text
+*.jpg -text
+*.mp4 -text
+captures/capture-stderr.txt -text
+evidence/browser-report.json linguist-generated=true

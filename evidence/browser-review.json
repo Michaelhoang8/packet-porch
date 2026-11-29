@@ -1,0 +1,32 @@
+{
+  "reviewed_at": "2026-11-29T18:55:24.121848+00:00",
+  "method": "Parent-agent interactive CUA browser review of running application, not automated Playwright execution.",
+  "passed": true,
+  "preview": "http://127.0.0.1:8896/",
+  "desktop_viewport": [
+    1440,
+    1000
+  ],
+  "mobile_viewport": [
+    390,
+    844
+  ],
+  "mobile_document_width": 375,
+  "document_overflow": false,
+  "internal_horizontal_scroll": "Ladder and hex regions intentionally scroll at narrow widths.",
+  "checks": [
+    "989 actual packets and3 connections load",
+    "Zero-window evidence navigates packet25; decoded window0",
+    "Selected zero-window ACK elapsed41.987ms observed",
+    "Reset evidence navigates packet989",
+    "Actual196608-byte downloaded direction1 payload independently SHA256 checked by parent",
+    "Actual downloaded JSON report independently equals current CLI capture and analysis",
+    "Metadata exposes exact capture hash",
+    "No browser warning/error logs in root review"
+  ],
+  "observed_payload_download_sha256": "ac077afd7df8ef85d6744524c3399241753b44dbed04d23cc5718bbf82cb4cfb",
+  "browser_report_sha256": "f0c54b8d02c40d2bb15f6fac0d45c7ac5e54435bf71bf39ca486383e4deda522",
+  "browser_report_bytes": 2227740,
+  "local_recording": false,
+  "ci_automation": "Authored; actual execution status comes from GitHub workflow/artifact, not this review."
+}

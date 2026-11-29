@@ -1,0 +1,56 @@
+{
+  "recorded_at": "2026-11-29T19:02:01.110775+00:00",
+  "method": "Original JPEG bytes from parent-agent CUA review of running loopback app; no image editing.",
+  "source_sha256": "9d4bbd89e3f84b0909196d8405146a2e626c9aff190c06806e40c05d6d70297f",
+  "views": [
+    {
+      "path": "docs/screenshots/sequence.jpg",
+      "description": "Actual isolated 989-packet capture: connection ladder and original packet bytes.",
+      "width": 1425,
+      "height": 990,
+      "bytes": 94162,
+      "sha256": "7a7396c5c40ff46cbb1642ba594a50fb93d035f9cde7b96a0d658267472f8b69"
+    },
+    {
+      "path": "docs/screenshots/zero-window.jpg",
+      "description": "Actual receiver flow control: connection two and zero-window packet 25.",
+      "width": 1425,
+      "height": 990,
+      "bytes": 107095,
+      "sha256": "fde93b064a3e67fbf9c6514facb6f6bb171b13f9849efee28d80dce2ad0354f4"
+    },
+    {
+      "path": "docs/screenshots/observed-bytes.jpg",
+      "description": "Actual first transfer: 196608 contiguous observed payload bytes.",
+      "width": 1425,
+      "height": 990,
+      "bytes": 120562,
+      "sha256": "67112aba9b0803a2822e5aafdd5b6a6446014c35ab328aeaf0e3be9bf1cb9107"
+    },
+    {
+      "path": "docs/screenshots/reset.jpg",
+      "description": "Actual local reset: connection three and source packet 989.",
+      "width": 1425,
+      "height": 990,
+      "bytes": 95967,
+      "sha256": "5955aae9f0efd02d2f99fc7b21e1598933672ee798b63021b3194a56c2d5d99f"
+    },
+    {
+      "path": "docs/screenshots/metadata.jpg",
+      "description": "Source SHA-256, interface and clock/analysis boundaries in running app.",
+      "width": 1425,
+      "height": 990,
+      "bytes": 67942,
+      "sha256": "3edb130cce8fdcd7041bbdeb56fa6d97218cc6b77730696fffc90a72b3fccfff"
+    },
+    {
+      "path": "docs/screenshots/mobile.jpg",
+      "description": "Running app at a narrow viewport; internal ladder/byte scrolling is intentional.",
+      "width": 375,
+      "height": 812,
+      "bytes": 29244,
+      "sha256": "628ded491d5444fd50c00cabe7c4d1e6e5b4a94d14531f2a3a9a9dc2f16f5078"
+    }
+  ],
+  "recording": "Actual WebM is configured in CI browser artifacts; no local recording claimed."
+}

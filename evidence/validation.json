@@ -1,0 +1,74 @@
+{
+  "verified_at": "2026-11-29T18:55:26.725181+00:00",
+  "passed": true,
+  "environment": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.13.17",
+    "node": "v24.20.0"
+  },
+  "checks": [
+    {
+      "name": "node",
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap"
+      ],
+      "exit_code": 0,
+      "output_sha256": "5539a3da677f2ec168272600178d5ca6ffb256680ef5c12bae4c7230788a4faf",
+      "tests": 40,
+      "passed": 40
+    },
+    {
+      "name": "syntax",
+      "command": [
+        "node",
+        "--check",
+        "app.js"
+      ],
+      "exit_code": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "http",
+      "command": [
+        "C:\\Users\\monst\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "output_sha256": "4d5c37cf3c339ac63b2ba75e2b505cdfd557b6e144b614763df866c11702bd54"
+    },
+    {
+      "name": "oracle",
+      "command": [
+        "C:\\Users\\monst\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "scripts/verify_capture.py"
+      ],
+      "exit_code": 0,
+      "output_sha256": "c7191521573e99d6ab8b7c326f3df7736ee12f046bf80dfdaf7bb8c2e4c252e9"
+    }
+  ],
+  "source_hash_format": "SHA-256 with CRLF normalized to LF",
+  "source_hashes": {
+    "app.js": "bc32e0ffc62930d3f78c0a843291249b136c2c15ce5f1ed4dae373e30bd23488",
+    "container.js": "4d5d890cec62c380612a25dc2dc27996f9ef5e3a7be5175c40c0eb5ac1537931",
+    "core.js": "fdc4cef628cfaa627ad05fae120177eb2729902b0d00a6fcfab56b46890d9499",
+    "tcp.js": "540db3d5d242070706157b6aac137d2fb59e857a9379932a453f673eadf02070",
+    "worker.js": "f2faf99e94c25ea8527d3e01e2c0e9c4c7250b103189f6aa49423854b7d62c17",
+    "run.py": "95174b07fe22e60fa28fc53e10cab767fb69a166520262aaf0aef91bd6d52e9b",
+    "tests/core.test.js": "86368f4ff2cda94c643b7ab5f4933c7a0bdf528a399a9480daeb8cc1f33fade4",
+    "tests/pcapng.test.js": "42a70659927b59b9a7d108ba4a2bec0d46ce4a722bbd28af16c0cd7f33ea4b19",
+    "tests/tcp.test.js": "c9fcbdb39857cf47fae5206aae945043ff9714c697ff961094600dd076f01c31",
+    "tests/worker.test.js": "c43b97337ba5cfb985701d616576218109c0aaa090d3c6e226fd70f3ef7bc2e9",
+    "tests/test_server.py": "98135f97e7377b02b7c8c8e639806ec37344ca9272f7388b1b07cad263c45401",
+    "scripts/verify_capture.py": "fe2cb9565d852cf19a71cd370561c833cdb703ba3f318d575bd3f369bc98603b"
+  },
+  "browser_scope": "Local browser interaction is separate parent-agent CUA review. Playwright CI runner is authored, not executed by this local validator."
+}

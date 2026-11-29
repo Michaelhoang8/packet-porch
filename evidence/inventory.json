@@ -1,0 +1,341 @@
+{
+  "recorded_at": "2026-11-29T19:02:01.153925+00:00",
+  "files": [
+    {
+      "path": ".dockerignore",
+      "bytes": 50,
+      "sha256": "3f0b2294476c5dcd19edcaf17af0291eda32b0d660705061480dfc1f6b2f598c",
+      "hash_encoding": "utf8-lf"
+    },
+    {
+      "path": ".gitattributes",
+      "bytes": 313,
+      "sha256": "8bddbe9843328a5b1deb06b9705f2e74f9e0c96a22dcae40213f867ce7f09520",
+      "hash_encoding": "utf8-lf"
+    },
+    {
+      "path": ".github/workflows/test.yml",
+      "bytes": 1849,
+      "sha256": "787e8195753a0434adbf17c6b5f9ceb99590090204a0580b1f62ebfafcadfeba",
+      "hash_encoding": "utf8-lf"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 47,
+      "sha256": "8d966dd244407fe435f8f3c81bb6c871c491b4cd95287e225572fc1e588001a3",
+      "hash_encoding": "utf8-lf"
+    },
+    {
+      "path": ".prettierrc.json",
+      "bytes": 47,
+      "sha256": "4927fe80046372da124fd1400d74eaf7e2d8fa4a19e5c81abeed3827d3ac11ed",
+      "hash_encoding": "utf8-lf"
+    },
+    {
+      "path": ".ruff_cache/.gitignore",
+      "bytes": 35,
+      "sha256": "9e3a60f1e6ec4ae60215c11d54b171392745ec25e9dded433d5bd921363af316",
+      "hash_encoding": "utf8-lf"
+    },
+    {
+      "path": ".ruff_cache/0.14.6/3359906931058799211",
+      "bytes": 114,
+      "sha256": "4d9ebc5695ce2ab30b2e475bda1c75e51aa7e6416e81ce3d4d570e68d0ebc8fa",
+      "hash_encoding": "exact-bytes"
+    },
+    {
+      "path": ".ruff_cache/CACHEDIR.TAG",
+      "bytes": 43,
+      "sha256": "5953156d7e0c564a427251316eaf26f8870e6483ae2197f916b630e4f93e31ae",
+      "hash_encoding": "utf8-lf"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1070,
+      "sha256": "8616e9d82c10dc6a1c2af3897c194d6ddcc861ad2794a8add4ee3459020cd99b",
+      "hash_encoding": "utf8-lf"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6705,
+      "sha256": "516ba5ef263e31147f5ad576f2ab6da73170a28d86658d16f3c46a06dada0efa",
+      "hash_encoding": "utf8-lf"
+    },
+    {
+      "path": "app.js",
+      "bytes": 25175,
+      "sha256": "bc32e0ffc62930d3f78c0a843291249b136c2c15ce5f1ed4dae373e30bd23488",
+      "hash_encoding": "utf8-lf"
+    },
+    {
+      "path": "capture/Dockerfile",
+      "bytes": 208,
+      "sha256": "316a36f4311085e2cb6e8a2332ca2de94b44bd320623a2d6cb9ef2564ec0d7fd",
+      "hash_encoding": "utf8-lf"
+    },
+    {
+      "path": "capture/local_capture.py",
+      "bytes": 7341,
+      "sha256": "a8bf3cc9051ce4fd084fa47cd54bad87451209874fc0f2b085863539c17746cb",
+      "hash_encoding": "utf8-lf"
+    },
+    {
+      "path": "captures/capture-stderr.txt",
+      "bytes": 165,
+      "sha256": "5f0cd8102b080e591519488feb659b67c76b6c3a2ec0a1fa9649c9df6dcab7e1",
+      "hash_encoding": "exact-bytes"
+    },
+    {
+      "path": "captures/local-tcp.pcap",
+      "bytes": 552365,
+      "sha256": "f59d2d8009ada701ea5b8ef812beb18eb0b3b7045ea6bd30494c314a0d9f1150",
+      "hash_encoding": "exact-bytes"
+    },
+    {
+      "path": "captures/local-tcp.pcapng",
+      "bytes": 570240,
+      "sha256": "9d4bbd89e3f84b0909196d8405146a2e626c9aff190c06806e40c05d6d70297f",
+      "hash_encoding": "exact-bytes"
+    },
+    {
+      "path": "captures/provenance.json",
+      "bytes": 4100,
+      "sha256": "4a89d1c8b694b64a9f82727a3a2da9703db40ae046e0c8e3bbccef0c494052b8",
+      "hash_encoding": "utf8-lf"
+    },
+    {
+      "path": "container.js",
+      "bytes": 13771,
+      "sha256": "4d5d890cec62c380612a25dc2dc27996f9ef5e3a7be5175c40c0eb5ac1537931",
+      "hash_encoding": "utf8-lf"
+    },
+    {
+      "path": "core.js",
+      "bytes": 12747,
+      "sha256": "fdc4cef628cfaa627ad05fae120177eb2729902b0d00a6fcfab56b46890d9499",
+      "hash_encoding": "utf8-lf"
+    },
+    {
+      "path": "demo.js",
+      "bytes": 4895,
+      "sha256": "4765d6b1520b19ad35d86c4bb984847664e05f4583cd3f080ba23c033e21c915",
+      "hash_encoding": "utf8-lf"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "bytes": 5658,
+      "sha256": "6a4e407df25c137f87c75327b8d47651f7a42e23d3bc31d98a19a999f8dc4ff7",
+      "hash_encoding": "utf8-lf"
+    },
+    {
+      "path": "docs/INTERVIEW.md",
+      "bytes": 3103,
+      "sha256": "3fdbac19accd00110487daa6568aa47d981c817ec6c61c9587d44ab3d727a1b8",
+      "hash_encoding": "utf8-lf"
+    },
+    {
+      "path": "docs/PROVENANCE.md",
+      "bytes": 2679,
+      "sha256": "f3679d5620ffb73f26c0588a0cf466260f37458cea13f1b05d858562b1a44975",
+      "hash_encoding": "utf8-lf"
+    },
+    {
+      "path": "docs/RUNBOOK.md",
+      "bytes": 2882,
+      "sha256": "892fe807acba86c3fd9c896298cc8a21af87366be1543dcc7eaf4d5fe301d965",
+      "hash_encoding": "utf8-lf"
+    },
+    {
+      "path": "docs/THREAT-MODEL.md",
+      "bytes": 1562,
+      "sha256": "94564b0ce47ae2e1875b47dc46bf464e6dc7c453a33b1a2900bae29b404c71c0",
+      "hash_encoding": "utf8-lf"
+    },
+    {
+      "path": "docs/job-source.json",
+      "bytes": 1986,
+      "sha256": "b16391b6a96bcde3f579f8f5ab4a17f41a4e1d48e45273aea1098189bd1fd82b",
+      "hash_encoding": "utf8-lf"
+    },
+    {
+      "path": "docs/sample.pcap",
+      "bytes": 916,
+      "sha256": "9b140453eb5af03b51ce8d41c0b79ddaddf3078b6ceb9f23f1863366e5e69d56",
+      "hash_encoding": "exact-bytes"
+    },
+    {
+      "path": "docs/screenshots/manifest.json",
+      "bytes": 2186,
+      "sha256": "21d9b2efe4e2106c6f880981accddaa10eb41d6de7a6f5a31a72533f8f33f80b",
+      "hash_encoding": "utf8-lf"
+    },
+    {
+      "path": "docs/screenshots/metadata.jpg",
+      "bytes": 67942,
+      "sha256": "3edb130cce8fdcd7041bbdeb56fa6d97218cc6b77730696fffc90a72b3fccfff",
+      "hash_encoding": "exact-bytes"
+    },
+    {
+      "path": "docs/screenshots/mobile.jpg",
+      "bytes": 29244,
+      "sha256": "628ded491d5444fd50c00cabe7c4d1e6e5b4a94d14531f2a3a9a9dc2f16f5078",
+      "hash_encoding": "exact-bytes"
+    },
+    {
+      "path": "docs/screenshots/observed-bytes.jpg",
+      "bytes": 120562,
+      "sha256": "67112aba9b0803a2822e5aafdd5b6a6446014c35ab328aeaf0e3be9bf1cb9107",
+      "hash_encoding": "exact-bytes"
+    },
+    {
+      "path": "docs/screenshots/reset.jpg",
+      "bytes": 95967,
+      "sha256": "5955aae9f0efd02d2f99fc7b21e1598933672ee798b63021b3194a56c2d5d99f",
+      "hash_encoding": "exact-bytes"
+    },
+    {
+      "path": "docs/screenshots/sequence.jpg",
+      "bytes": 94162,
+      "sha256": "7a7396c5c40ff46cbb1642ba594a50fb93d035f9cde7b96a0d658267472f8b69",
+      "hash_encoding": "exact-bytes"
+    },
+    {
+      "path": "docs/screenshots/zero-window.jpg",
+      "bytes": 107095,
+      "sha256": "fde93b064a3e67fbf9c6514facb6f6bb171b13f9849efee28d80dce2ad0354f4",
+      "hash_encoding": "exact-bytes"
+    },
+    {
+      "path": "docs/workbench.png",
+      "bytes": 120038,
+      "sha256": "f169e66b6949b823ff1dd63b8129e445e88bfa2a4984119f74f3aa91327263ef",
+      "hash_encoding": "exact-bytes"
+    },
+    {
+      "path": "evidence/browser-report.json",
+      "bytes": 2227740,
+      "sha256": "f0c54b8d02c40d2bb15f6fac0d45c7ac5e54435bf71bf39ca486383e4deda522",
+      "hash_encoding": "utf8-lf"
+    },
+    {
+      "path": "evidence/browser-review.json",
+      "bytes": 1367,
+      "sha256": "47d6eba3d6099c8274af5ec3b96b4d8956f807cb981cddd7742e4ded065715da",
+      "hash_encoding": "utf8-lf"
+    },
+    {
+      "path": "evidence/peer-review.json",
+      "bytes": 1941,
+      "sha256": "efbd85805867e9867e6a642460121f77ba9cf979df4fa00b55de4ac7d04a82bd",
+      "hash_encoding": "utf8-lf"
+    },
+    {
+      "path": "evidence/tshark-reconciliation.json",
+      "bytes": 1933,
+      "sha256": "c7191521573e99d6ab8b7c326f3df7736ee12f046bf80dfdaf7bb8c2e4c252e9",
+      "hash_encoding": "utf8-lf"
+    },
+    {
+      "path": "evidence/validation.json",
+      "bytes": 2729,
+      "sha256": "07e2afb55e41f886d6a4c433ec53f49c218403edc9d27ff674c20d741960cd82",
+      "hash_encoding": "utf8-lf"
+    },
+    {
+      "path": "index.html",
+      "bytes": 6985,
+      "sha256": "3ec8368d0f31950bc166a3f827fb7cfa78640da7e30182bf5f94911f64c6cd16",
+      "hash_encoding": "utf8-lf"
+    },
+    {
+      "path": "package.json",
+      "bytes": 431,
+      "sha256": "3eb8aa1ae8580f2be1b870f227823d26706d1221af5865868adce9bd4cffab63",
+      "hash_encoding": "utf8-lf"
+    },
+    {
+      "path": "run.py",
+      "bytes": 2555,
+      "sha256": "95174b07fe22e60fa28fc53e10cab767fb69a166520262aaf0aef91bd6d52e9b",
+      "hash_encoding": "utf8-lf"
+    },
+    {
+      "path": "scripts/analyze.mjs",
+      "bytes": 1055,
+      "sha256": "066dda1e6449725e3957e9d38d79f4300c08b5164c0743e80a8792375889b309",
+      "hash_encoding": "utf8-lf"
+    },
+    {
+      "path": "scripts/finalize_evidence.py",
+      "bytes": 3505,
+      "sha256": "671e642591366f6c553c78a187baf70b9624fc1db44e5d2ba5b85ac9e54a2270",
+      "hash_encoding": "utf8-lf"
+    },
+    {
+      "path": "scripts/validate.py",
+      "bytes": 3543,
+      "sha256": "a1df50e0522b4d01fd6e99091c3262d65d57407c930d18a8f4887b522e9f0ceb",
+      "hash_encoding": "utf8-lf"
+    },
+    {
+      "path": "scripts/verify_browser.py",
+      "bytes": 11161,
+      "sha256": "2b2b636cd6eb6774970d2111ec73cbd3e09028f508e27cd1c6a5da766a2e46f8",
+      "hash_encoding": "utf8-lf"
+    },
+    {
+      "path": "scripts/verify_capture.py",
+      "bytes": 8997,
+      "sha256": "fe2cb9565d852cf19a71cd370561c833cdb703ba3f318d575bd3f369bc98603b",
+      "hash_encoding": "utf8-lf"
+    },
+    {
+      "path": "style.css",
+      "bytes": 15749,
+      "sha256": "8da24c309e3e838bdaa251b07390805589ff75675d5d5eaa80cff10c127f47c6",
+      "hash_encoding": "utf8-lf"
+    },
+    {
+      "path": "tcp.js",
+      "bytes": 16164,
+      "sha256": "540db3d5d242070706157b6aac137d2fb59e857a9379932a453f673eadf02070",
+      "hash_encoding": "utf8-lf"
+    },
+    {
+      "path": "tests/core.test.js",
+      "bytes": 7093,
+      "sha256": "86368f4ff2cda94c643b7ab5f4933c7a0bdf528a399a9480daeb8cc1f33fade4",
+      "hash_encoding": "utf8-lf"
+    },
+    {
+      "path": "tests/pcapng.test.js",
+      "bytes": 9361,
+      "sha256": "42a70659927b59b9a7d108ba4a2bec0d46ce4a722bbd28af16c0cd7f33ea4b19",
+      "hash_encoding": "utf8-lf"
+    },
+    {
+      "path": "tests/tcp.test.js",
+      "bytes": 12292,
+      "sha256": "c9fcbdb39857cf47fae5206aae945043ff9714c697ff961094600dd076f01c31",
+      "hash_encoding": "utf8-lf"
+    },
+    {
+      "path": "tests/test_server.py",
+      "bytes": 2415,
+      "sha256": "98135f97e7377b02b7c8c8e639806ec37344ca9272f7388b1b07cad263c45401",
+      "hash_encoding": "utf8-lf"
+    },
+    {
+      "path": "tests/worker.test.js",
+      "bytes": 2229,
+      "sha256": "c43b97337ba5cfb985701d616576218109c0aaa090d3c6e226fd70f3ef7bc2e9",
+      "hash_encoding": "utf8-lf"
+    },
+    {
+      "path": "worker.js",
+      "bytes": 448,
+      "sha256": "f2faf99e94c25ea8527d3e01e2c0e9c4c7250b103189f6aa49423854b7d62c17",
+      "hash_encoding": "utf8-lf"
+    }
+  ]
+}

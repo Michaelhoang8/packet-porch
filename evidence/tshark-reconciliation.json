@@ -1,0 +1,50 @@
+{
+  "verified_at": "2026-11-29T18:55:26.715414+00:00",
+  "passed": true,
+  "source_sha256": "9d4bbd89e3f84b0909196d8405146a2e626c9aff190c06806e40c05d6d70297f",
+  "oracle": "TShark (Wireshark) 4.6.9 (Git commit 2d548b197c75).",
+  "oracle_csv_sha256": "ebca7b78f3059f3642fc8fce21efb27a561418b91ab52c8475ac9dbed27a2631",
+  "packets_checked": 989,
+  "connection_partitions_match": true,
+  "connections": 3,
+  "zero_window_packet_ids": [
+    25,
+    27,
+    31
+  ],
+  "reset_packet_ids": [
+    989
+  ],
+  "ack_elapsed_samples_checked": 485,
+  "payload_reconstruction": [
+    {
+      "scenario": "exchange",
+      "bytes": 196608,
+      "sha256": "ac077afd7df8ef85d6744524c3399241753b44dbed04d23cc5718bbf82cb4cfb",
+      "application_and_tshark_match": true
+    },
+    {
+      "scenario": "backpressure",
+      "bytes": 274432,
+      "sha256": "e7dac90231ee5ca1b5b2d73d733642f7858f01d55f43681115d3dd25210612b4",
+      "application_and_tshark_match": true
+    },
+    {
+      "scenario": "reset",
+      "bytes": 25,
+      "sha256": "529ec25faaec196c308358ac9b27e75d9b308f86f809a0fef1986c0ae0f74c1d",
+      "application_and_tshark_match": true
+    }
+  ],
+  "captured_bytes": 536517,
+  "wire_bytes": 536517,
+  "scope": "One genuine isolated loopback corpus; no production-network accuracy claim. tshark supplies independent expected values; synthetic mutation tests are separate.",
+  "source_hash_format": "SHA-256 of source bytes with CRLF normalized to LF",
+  "source_sha256_by_file": {
+    "core.js": "fdc4cef628cfaa627ad05fae120177eb2729902b0d00a6fcfab56b46890d9499",
+    "container.js": "4d5d890cec62c380612a25dc2dc27996f9ef5e3a7be5175c40c0eb5ac1537931",
+    "tcp.js": "540db3d5d242070706157b6aac137d2fb59e857a9379932a453f673eadf02070",
+    "scripts/analyze.mjs": "066dda1e6449725e3957e9d38d79f4300c08b5164c0743e80a8792375889b309",
+    "scripts/verify_capture.py": "fe2cb9565d852cf19a71cd370561c833cdb703ba3f318d575bd3f369bc98603b"
+  }
+}
