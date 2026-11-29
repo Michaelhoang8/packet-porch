@@ -1,6 +1,20 @@
+@font-face {
+  font-family: 'Sora';
+  src: url('/assets/fonts/body.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Roboto Mono';
+  src: url('/assets/fonts/mono.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: swap;
+}
 :root {
   color-scheme: dark;
-  font-family: 'Segoe UI', Arial, sans-serif;
+  font-family: 'Sora', sans-serif;
   color: #d9e2e8;
   background: #111a23;
   --muted: #8092a1;
@@ -8,7 +22,7 @@
   --cyan: #83d7dd;
   --orange: #edac69;
   --panel: #16212c;
-  --mono: 'Cascadia Mono', Consolas, monospace;
+  --mono: 'Roboto Mono', monospace;
 }
 * {
   box-sizing: border-box;
@@ -26,7 +40,7 @@ button {
   background: none;
   border: 0;
   cursor: pointer;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   padding: 8px 11px;
   border-radius: 3px;
   transition:
@@ -97,7 +111,7 @@ a:focus-visible {
 }
 .open-file {
   padding: 8px 11px;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   border-radius: 3px;
   background: #d6e5ea;
   color: #17222c;
@@ -121,7 +135,7 @@ a:focus-visible {
   padding: 14px 30px;
   background: #1a2733;
   border-bottom: 1px solid var(--line);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-family: var(--mono);
 }
 .capture-bar > div {
@@ -173,7 +187,7 @@ a:focus-visible {
 }
 .rail-heading h1,
 .rail-heading h2 {
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 600;
   margin: 0;
 }
@@ -188,10 +202,10 @@ a:focus-visible {
   color: #e4ecf2;
   border-radius: 3px;
   padding: 9px 10px;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
 }
 .search input::placeholder {
-  color: #718697;
+  color: #93a8b8;
 }
 .all-packets {
   display: flex;
@@ -226,7 +240,7 @@ a:focus-visible {
   color: #f0f4f7;
 }
 .connection-state-mini {
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   color: #9bb9c8;
   letter-spacing: 0.04em;
 }
@@ -238,8 +252,8 @@ a:focus-visible {
 }
 .connection-packets {
   display: block;
-  color: #6e8799;
-  font-size: 0.7rem;
+  color: #9aafbe;
+  font-size: 0.75rem;
   margin-top: 7px;
 }
 .capture-summary {
@@ -277,7 +291,7 @@ a:focus-visible {
   margin: 0 0 7px;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: #88a3b5;
 }
 .connection-heading h2 {
@@ -290,7 +304,7 @@ a:focus-visible {
   border: 1px solid #3f5968;
   color: #9fcbd1;
   padding: 5px 7px;
-  font: 0.65rem var(--mono);
+  font: 0.75rem var(--mono);
   letter-spacing: 0.03em;
 }
 #connection-state:empty {
@@ -303,7 +317,7 @@ a:focus-visible {
   display: flex;
   justify-content: space-between;
   color: #748c9e;
-  font: 0.7rem var(--mono);
+  font: 0.75rem var(--mono);
 }
 #time-ruler {
   display: block;
@@ -370,7 +384,7 @@ select {
   padding: 18px 17% 10px 21%;
   gap: 20px;
   color: #b2c4d1;
-  font: 0.7rem var(--mono);
+  font: 0.75rem var(--mono);
 }
 .lane-head span {
   overflow-wrap: anywhere;
@@ -395,7 +409,7 @@ select {
   fill: #263c4b;
 }
 .ladder-row text {
-  font-family: Consolas, monospace;
+  font-family: var(--mono);
   font-size: 12px;
 }
 .packet-table-wrap {
@@ -443,7 +457,7 @@ td:nth-child(4) {
   padding: 9px 24px;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
-  font: 0.7rem var(--mono);
+  font: 0.75rem var(--mono);
   color: #829aaa;
 }
 .paging > div {
@@ -464,7 +478,7 @@ td:nth-child(4) {
   gap: 12px;
 }
 .byte-heading h2 {
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 500;
   margin: 0;
 }
@@ -474,7 +488,7 @@ td:nth-child(4) {
 }
 .byte-heading button {
   color: #7b96a8;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
 }
 .byte-heading button[aria-pressed='true'] {
   color: #d7a775;
@@ -485,7 +499,7 @@ td:nth-child(4) {
   flex-wrap: wrap;
   gap: 7px 20px;
   padding: 4px 24px 14px;
-  font: 0.7rem/1.5 var(--mono);
+  font: 0.75rem/1.5 var(--mono);
   color: #88a1b2;
 }
 .packet-fields span {
@@ -505,7 +519,7 @@ td:nth-child(4) {
   gap: 12px;
 }
 .hex-offset {
-  color: #496677;
+  color: #8fa8b8;
 }
 .hex-bytes {
   display: grid;
@@ -521,7 +535,7 @@ td:nth-child(4) {
   color: #d8dc98;
 }
 .hex-ascii {
-  color: #55798c;
+  color: #91aebd;
   white-space: pre;
 }
 .byte-paging {
@@ -530,11 +544,11 @@ td:nth-child(4) {
   gap: 15px;
   align-items: center;
   padding: 10px 24px 16px;
-  color: #638398;
-  font: 0.7rem var(--mono);
+  color: #95afbf;
+  font: 0.75rem var(--mono);
 }
 .byte-paging button {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
 }
 .evidence {
   border-left: 1px solid var(--line);
@@ -569,8 +583,8 @@ td:nth-child(4) {
 }
 .event-ids {
   display: block;
-  font: 0.65rem var(--mono);
-  color: #5e7b90;
+  font: 0.75rem var(--mono);
+  color: #94afc0;
   margin-top: 8px;
 }
 .elapsed-panel {
@@ -593,15 +607,15 @@ td:nth-child(4) {
 .scope-note {
   font-size: 0.75rem;
   line-height: 1.6;
-  color: #718c9e;
+  color: #98afbe;
 }
 .scope-note {
   margin-top: 28px;
 }
 .empty {
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   line-height: 1.5;
-  color: #6e8799;
+  color: #9aafbe;
   padding: 16px 4px;
 }
 #stream-view {
@@ -626,7 +640,7 @@ td:nth-child(4) {
   border: 1px solid #344b5c;
 }
 #stream-status {
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   color: #91acbe;
   line-height: 1.6;
 }
@@ -647,8 +661,8 @@ footer {
   gap: 20px;
   padding: 16px 30px;
   border-top: 1px solid var(--line);
-  color: #6b879b;
-  font-size: 0.7rem;
+  color: #95adbf;
+  font-size: 0.75rem;
 }
 dialog {
   width: 650px;
@@ -683,7 +697,7 @@ dl > div {
   padding: 13px 0;
   border-bottom: 1px solid #2b4355;
   gap: 15px;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
 }
 dt {
   color: #7999ae;
@@ -694,7 +708,7 @@ dd {
   font-family: var(--mono);
 }
 #metadata-notices {
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   line-height: 1.6;
   color: #aebdca;
 }
@@ -836,7 +850,7 @@ dd {
   .lane-head {
     padding: 15px 18px 10px;
     gap: 12px;
-    font-size: 0.65rem;
+    font-size: 0.75rem;
   }
   .ladder-wrap {
     padding: 0 8px;
@@ -900,4 +914,15 @@ dd {
     transition: none !important;
     animation: none !important;
   }
+}
+
+/* Task controls stay readable; timing/byte metadata uses the bundled mono face. */
+select,
+.paging button,
+.byte-heading button,
+.byte-paging button,
+.topbar nav button,
+.open-file,
+.view-tabs button {
+  font-size: 0.875rem;
 }

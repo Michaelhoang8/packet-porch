@@ -17,7 +17,7 @@ VIEWS = {
     "sequence.jpg": "Actual isolated 989-packet capture: connection ladder and original packet bytes.",
     "zero-window.jpg": "Actual receiver flow control: connection two and zero-window packet 25.",
     "observed-bytes.jpg": "Actual first transfer: 196608 contiguous observed payload bytes.",
-    "reset.jpg": "Actual local reset: connection three and source packet 989.",
+    "reset.jpg": "Actual local reset: connection three and source packet 989; 1280 by 720 viewport recapture (document width 1265).",
     "metadata.jpg": "Source SHA-256, interface and clock/analysis boundaries in running app.",
     "mobile.jpg": "Running app at a narrow viewport; internal ladder/byte scrolling is intentional.",
 }
@@ -46,7 +46,12 @@ def main():
         )
     report = {
         "recorded_at": datetime.now(timezone.utc).isoformat(),
-        "method": "Original JPEG bytes from parent-agent CUA review of running loopback app; no image editing.",
+        "method": "Original JPEG bytes from parent-agent CUA review after the dark Sora/Roboto Mono typography pass; no image editing.",
+        "browser_review": "../../evidence/browser-review.json",
+        "presentation_sha256": {
+            name: digest(ROOT / name)
+            for name in ["style.css", "app.js", "index.html", "run.py"]
+        },
         "source_sha256": digest(ROOT / "captures/local-tcp.pcapng"),
         "views": entries,
         "recording": "Actual WebM is configured in CI browser artifacts; no local recording claimed.",
@@ -57,7 +62,15 @@ def main():
     paths = []
     for path in ROOT.rglob("*"):
         if not path.is_file() or any(
-            part in {".git", "node_modules", "runtime", "__pycache__"}
+            part
+            in {
+                ".git",
+                "node_modules",
+                "runtime",
+                ".runtime",
+                ".ruff_cache",
+                "__pycache__",
+            }
             for part in path.relative_to(ROOT).parts
         ):
             continue
@@ -66,7 +79,8 @@ def main():
         payload = path.read_bytes()
         encoding = "exact-bytes"
         if (
-            path.suffix not in {".pcap", ".pcapng", ".jpg", ".png", ".mp4"}
+            path.suffix not in {".pcap", ".pcapng", ".jpg", ".png", ".mp4", ".ttf"}
+            and not path.relative_to(ROOT).as_posix().startswith("assets/fonts/")
             and path.name != "capture-stderr.txt"
         ):
             try:

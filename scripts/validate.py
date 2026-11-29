@@ -68,6 +68,8 @@ def main():
             raise RuntimeError(f"{name} failed: {text}")
     source_files = [
         "app.js",
+        "style.css",
+        "index.html",
         "container.js",
         "core.js",
         "tcp.js",

@@ -51,7 +51,7 @@ The corpus demonstrates flow control and reset observations. Conflicting overlap
 - **Decoding:** Ethernet/VLAN, IPv4/IPv6, TCP/UDP, ICMP metadata; PCAPNG also accepts Linux cooked v1/v2 and raw IP. Fragmented datagrams are not reassembled. Unknown link types retain bytes with an explicit undecoded result.
 - **TCP:** epochs separated by section/interface/VLAN; SYN/FIN sequence consumption; nearest-reference 32-bit unwrap; negotiated window scale; byte-for-byte overlaps; coverage gaps; handshake/reset/close observations; conservative ACK elapsed samples.
 - **Bounds:** 8 MiB input, 10,000 packets, 50,000 blocks, 64 sections, 1,024 interfaces and options per block, 2,000,000 overlap comparisons. Exhaustion disables affected stream exports.
-- **Presentation:** connection rail, time ruler, message ladder, source bytes and evidence navigation. Escaped text, cancellable workers and revision checks. No third-party fonts, scripts or analytics.
+- **Presentation:** connection rail, time ruler, message ladder, source bytes and evidence navigation. Escaped text, cancellable workers and revision checks. Dark navy interface with locally bundled Sora and Roboto Mono under the SIL Open Font License. No font CDN, third-party scripts or analytics. [Font sources and hashes](assets/fonts/sources.json).
 
 No TCP implementation, VPN, WireGuard, NAT traversal, decryption, application-protocol decoder, transport checksum validation, packet replay or network monitoring service is claimed. [Architecture and interpretation limits](docs/ARCHITECTURE.md).
 

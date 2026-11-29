@@ -199,7 +199,7 @@ function renderLadder(rows) {
       }),
     );
     group.append(
-      svg('text', { x: 9, y: y + 3, fill: '#607f94' }, String(packet.id).padStart(4, '0')),
+      svg('text', { x: 9, y: y + 3, fill: '#9cb3c3' }, String(packet.id).padStart(4, '0')),
     );
     group.append(
       svg(
@@ -209,7 +209,7 @@ function renderLadder(rows) {
       ),
     );
     const special = decoded?.events.length,
-      color = special ? '#edb77f' : packet.tcp?.payloadBytes ? '#87d3d5' : '#547b91';
+      color = special ? '#edb77f' : packet.tcp?.payloadBytes ? '#87d3d5' : '#7da2b8';
     group.append(
       svg('line', {
         x1: from,
@@ -238,7 +238,7 @@ function renderLadder(rows) {
     group.append(
       svg(
         'text',
-        { x: 720, y: y + 3, fill: '#698b9f' },
+        { x: 720, y: y + 3, fill: '#9ab4c5' },
         decoded ? `seq ${decoded.relativeSequence}` : packet.protocol,
       ),
     );

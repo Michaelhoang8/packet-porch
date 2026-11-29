@@ -14,3 +14,8 @@
 *.mp4 -text
 captures/capture-stderr.txt -text
 evidence/browser-report.json linguist-generated=true
+
+*.ttf -text
+
+assets/fonts/* -text
+assets/fonts/*OFL.txt -whitespace

@@ -1,5 +1,5 @@
 {
-  "recorded_at": "2026-11-29T19:02:01.153925+00:00",
+  "recorded_at": "2026-11-29T20:48:43.080661+00:00",
   "files": [
     {
       "path": ".dockerignore",
@@ -9,8 +9,8 @@
     },
     {
       "path": ".gitattributes",
-      "bytes": 313,
-      "sha256": "8bddbe9843328a5b1deb06b9705f2e74f9e0c96a22dcae40213f867ce7f09520",
+      "bytes": 382,
+      "sha256": "408bcf5abb0283edc007ad989479007f8c90f2379853292936e8612fcc9376e4",
       "hash_encoding": "utf8-lf"
     },
     {
@@ -21,32 +21,14 @@
     },
     {
       "path": ".gitignore",
-      "bytes": 47,
-      "sha256": "8d966dd244407fe435f8f3c81bb6c871c491b4cd95287e225572fc1e588001a3",
+      "bytes": 61,
+      "sha256": "ba8c14b3ec4ba75a6ddf079828a9ee6d4b18a15913e11b4cc8925dcbdd4e3747",
       "hash_encoding": "utf8-lf"
     },
     {
       "path": ".prettierrc.json",
       "bytes": 47,
       "sha256": "4927fe80046372da124fd1400d74eaf7e2d8fa4a19e5c81abeed3827d3ac11ed",
-      "hash_encoding": "utf8-lf"
-    },
-    {
-      "path": ".ruff_cache/.gitignore",
-      "bytes": 35,
-      "sha256": "9e3a60f1e6ec4ae60215c11d54b171392745ec25e9dded433d5bd921363af316",
-      "hash_encoding": "utf8-lf"
-    },
-    {
-      "path": ".ruff_cache/0.14.6/3359906931058799211",
-      "bytes": 114,
-      "sha256": "4d9ebc5695ce2ab30b2e475bda1c75e51aa7e6416e81ce3d4d570e68d0ebc8fa",
-      "hash_encoding": "exact-bytes"
-    },
-    {
-      "path": ".ruff_cache/CACHEDIR.TAG",
-      "bytes": 43,
-      "sha256": "5953156d7e0c564a427251316eaf26f8870e6483ae2197f916b630e4f93e31ae",
       "hash_encoding": "utf8-lf"
     },
     {
@@ -57,15 +39,45 @@
     },
     {
       "path": "README.md",
-      "bytes": 6705,
-      "sha256": "516ba5ef263e31147f5ad576f2ab6da73170a28d86658d16f3c46a06dada0efa",
+      "bytes": 6857,
+      "sha256": "f6fcfb5aef73afc0fc527512982c28725dd98b07dc89c4d542f518e6cc14ff23",
       "hash_encoding": "utf8-lf"
     },
     {
       "path": "app.js",
       "bytes": 25175,
-      "sha256": "bc32e0ffc62930d3f78c0a843291249b136c2c15ce5f1ed4dae373e30bd23488",
+      "sha256": "fdc31f20d98d2e537b075564080e47c0f44c22b244835f047061bbbfdb801f91",
       "hash_encoding": "utf8-lf"
+    },
+    {
+      "path": "assets/fonts/body.ttf",
+      "bytes": 111400,
+      "sha256": "84ff7096ae3ec6c8be47d906d1a0ba4de7f2ce78c615275c77301964a316e16c",
+      "hash_encoding": "exact-bytes"
+    },
+    {
+      "path": "assets/fonts/mono.ttf",
+      "bytes": 183700,
+      "sha256": "66a80e79d17e4c7cabd162e2916578a4cc08fd19eef6e2a643305eae9c567b2b",
+      "hash_encoding": "exact-bytes"
+    },
+    {
+      "path": "assets/fonts/robotomono-OFL.txt",
+      "bytes": 4395,
+      "sha256": "50ab8dd54680d3473f649c9db86fece88434d097c7834475c1c72d2f8c429215",
+      "hash_encoding": "exact-bytes"
+    },
+    {
+      "path": "assets/fonts/sora-OFL.txt",
+      "bytes": 4385,
+      "sha256": "ba0b9729c9428ba79a0459ab8ec575791b51509dbec213e383d0316d37fec299",
+      "hash_encoding": "exact-bytes"
+    },
+    {
+      "path": "assets/fonts/sources.json",
+      "bytes": 1793,
+      "sha256": "1215edbdccf13d7855606281de8b565045e6349342c2d2458987cf145c0dccbb",
+      "hash_encoding": "exact-bytes"
     },
     {
       "path": "capture/Dockerfile",
@@ -135,8 +147,8 @@
     },
     {
       "path": "docs/PROVENANCE.md",
-      "bytes": 2679,
-      "sha256": "f3679d5620ffb73f26c0588a0cf466260f37458cea13f1b05d858562b1a44975",
+      "bytes": 3172,
+      "sha256": "c858903441d685719aa528ccfe895a03d5a5c187b70c2ad64191dc230ac07d61",
       "hash_encoding": "utf8-lf"
     },
     {
@@ -165,44 +177,44 @@
     },
     {
       "path": "docs/screenshots/manifest.json",
-      "bytes": 2186,
-      "sha256": "21d9b2efe4e2106c6f880981accddaa10eb41d6de7a6f5a31a72533f8f33f80b",
+      "bytes": 2693,
+      "sha256": "4bff43732ec976f3b4c542c1521345af1ddb229c69b02f2b76702e117fdda247",
       "hash_encoding": "utf8-lf"
     },
     {
       "path": "docs/screenshots/metadata.jpg",
-      "bytes": 67942,
-      "sha256": "3edb130cce8fdcd7041bbdeb56fa6d97218cc6b77730696fffc90a72b3fccfff",
+      "bytes": 76819,
+      "sha256": "8be67d3f2e5c6b976d7050e9697f582fb69cded042cb21a7cb82e1e0f8a282e2",
       "hash_encoding": "exact-bytes"
     },
     {
       "path": "docs/screenshots/mobile.jpg",
-      "bytes": 29244,
-      "sha256": "628ded491d5444fd50c00cabe7c4d1e6e5b4a94d14531f2a3a9a9dc2f16f5078",
+      "bytes": 99904,
+      "sha256": "c51443f7e44ac7bef9e02691051ac3ac3ab1eaac23fd61a3ba65b821dacae7c4",
       "hash_encoding": "exact-bytes"
     },
     {
       "path": "docs/screenshots/observed-bytes.jpg",
-      "bytes": 120562,
-      "sha256": "67112aba9b0803a2822e5aafdd5b6a6446014c35ab328aeaf0e3be9bf1cb9107",
+      "bytes": 165166,
+      "sha256": "1d1f73de98b2a219b4d005dae100af57fd585405e75051abcd4a3b869673932b",
       "hash_encoding": "exact-bytes"
     },
     {
       "path": "docs/screenshots/reset.jpg",
-      "bytes": 95967,
-      "sha256": "5955aae9f0efd02d2f99fc7b21e1598933672ee798b63021b3194a56c2d5d99f",
+      "bytes": 72499,
+      "sha256": "d2257be5ddf21b0cb6e644f8c231a55dfdfc17c845f18422a91603bdc483ca38",
       "hash_encoding": "exact-bytes"
     },
     {
       "path": "docs/screenshots/sequence.jpg",
-      "bytes": 94162,
-      "sha256": "7a7396c5c40ff46cbb1642ba594a50fb93d035f9cde7b96a0d658267472f8b69",
+      "bytes": 147593,
+      "sha256": "b71b9378d43122ff95cf0adcc0abf232df9ee527ea471b0b7c8743b1129d6752",
       "hash_encoding": "exact-bytes"
     },
     {
       "path": "docs/screenshots/zero-window.jpg",
-      "bytes": 107095,
-      "sha256": "fde93b064a3e67fbf9c6514facb6f6bb171b13f9849efee28d80dce2ad0354f4",
+      "bytes": 161834,
+      "sha256": "1ab670ac47f4f6e8460ddfff013719b2a101b0c631893d02fb5e9553e15fc3a3",
       "hash_encoding": "exact-bytes"
     },
     {
@@ -219,8 +231,8 @@
     },
     {
       "path": "evidence/browser-review.json",
-      "bytes": 1367,
-      "sha256": "47d6eba3d6099c8274af5ec3b96b4d8956f807cb981cddd7742e4ded065715da",
+      "bytes": 2887,
+      "sha256": "1b5c72e5edffde9667daec88cd71f631812f400c24a390c3177788876e6dc5b8",
       "hash_encoding": "utf8-lf"
     },
     {
@@ -232,13 +244,13 @@
     {
       "path": "evidence/tshark-reconciliation.json",
       "bytes": 1933,
-      "sha256": "c7191521573e99d6ab8b7c326f3df7736ee12f046bf80dfdaf7bb8c2e4c252e9",
+      "sha256": "f8583fd4da115f25e58f13dbd0f901e64eee045bd4387f53bbac51bcbe48d848",
       "hash_encoding": "utf8-lf"
     },
     {
       "path": "evidence/validation.json",
-      "bytes": 2729,
-      "sha256": "07e2afb55e41f886d6a4c433ec53f49c218403edc9d27ff674c20d741960cd82",
+      "bytes": 3182,
+      "sha256": "faea1e105dae7e9fc83011ec9f90ea2826640df69f7d01aabec8c1bd869bc79c",
       "hash_encoding": "utf8-lf"
     },
     {
@@ -255,8 +267,8 @@
     },
     {
       "path": "run.py",
-      "bytes": 2555,
-      "sha256": "95174b07fe22e60fa28fc53e10cab767fb69a166520262aaf0aef91bd6d52e9b",
+      "bytes": 2717,
+      "sha256": "a1e0a92411865524e9032e9bc28500768d8c8aa81dddd6e5c6bb90115809373c",
       "hash_encoding": "utf8-lf"
     },
     {
@@ -267,14 +279,14 @@
     },
     {
       "path": "scripts/finalize_evidence.py",
-      "bytes": 3505,
-      "sha256": "671e642591366f6c553c78a187baf70b9624fc1db44e5d2ba5b85ac9e54a2270",
+      "bytes": 4041,
+      "sha256": "f01b74d69c27e84fbee5a61409e4731692d32695c32594427a437fe7ebf35694",
       "hash_encoding": "utf8-lf"
     },
     {
       "path": "scripts/validate.py",
-      "bytes": 3543,
-      "sha256": "a1df50e0522b4d01fd6e99091c3262d65d57407c930d18a8f4887b522e9f0ceb",
+      "bytes": 3586,
+      "sha256": "37f175c20df6eed7b5a3d434cffcd6004748bd9b01c898613b8d4f580b35b039",
       "hash_encoding": "utf8-lf"
     },
     {
@@ -291,8 +303,8 @@
     },
     {
       "path": "style.css",
-      "bytes": 15749,
-      "sha256": "8da24c309e3e838bdaa251b07390805589ff75675d5d5eaa80cff10c127f47c6",
+      "bytes": 16280,
+      "sha256": "971e03ac0b57ca1706905ccf42e5f233f511cbcb5804ebbec9989afc59dc2fa0",
       "hash_encoding": "utf8-lf"
     },
     {
@@ -321,8 +333,8 @@
     },
     {
       "path": "tests/test_server.py",
-      "bytes": 2415,
-      "sha256": "98135f97e7377b02b7c8c8e639806ec37344ca9272f7388b1b07cad263c45401",
+      "bytes": 2566,
+      "sha256": "1919a9aa5a5c049ff68e3cabd4fa8e976a5ec37aec3b5e6038adad446c161ca9",
       "hash_encoding": "utf8-lf"
     },
     {

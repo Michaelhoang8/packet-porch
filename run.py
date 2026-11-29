@@ -8,6 +8,8 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent
 ASSETS = {
+    "/assets/fonts/body.ttf": ("assets/fonts/body.ttf", "font/ttf"),
+    "/assets/fonts/mono.ttf": ("assets/fonts/mono.ttf", "font/ttf"),
     "/demo.js": ("demo.js", "text/javascript"),
     "/worker.js": ("worker.js", "text/javascript"),
     "/": ("index.html", "text/html"),
@@ -34,7 +36,9 @@ class Handler(BaseHTTPRequestHandler):
         body = (
             (ROOT / asset[0]).read_bytes()
             if asset
-            else b"Not found" if valid else b"Use a loopback Host header"
+            else b"Not found"
+            if valid
+            else b"Use a loopback Host header"
         )
         self.send_response(status)
         media_type = asset[1] if asset else "text/plain"

@@ -14,6 +14,9 @@ class StaticServerTests(unittest.TestCase):
             for path, expected in [
                 ("/", 200),
                 ("/demo.js", 200),
+                ("/assets/fonts/body.ttf", 200),
+                ("/assets/fonts/mono.ttf", 200),
+                ("/assets/fonts/sources.json", 404),
                 ("/worker.js", 200),
                 ("/core.js", 200),
                 ("/container.js", 200),

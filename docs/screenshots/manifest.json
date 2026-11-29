@@ -1,55 +1,62 @@
 {
-  "recorded_at": "2026-11-29T19:02:01.110775+00:00",
-  "method": "Original JPEG bytes from parent-agent CUA review of running loopback app; no image editing.",
+  "recorded_at": "2026-11-29T20:48:43.026743+00:00",
+  "method": "Original JPEG bytes from parent-agent CUA review after the dark Sora/Roboto Mono typography pass; no image editing.",
+  "browser_review": "../../evidence/browser-review.json",
+  "presentation_sha256": {
+    "style.css": "971e03ac0b57ca1706905ccf42e5f233f511cbcb5804ebbec9989afc59dc2fa0",
+    "app.js": "fdc31f20d98d2e537b075564080e47c0f44c22b244835f047061bbbfdb801f91",
+    "index.html": "3ec8368d0f31950bc166a3f827fb7cfa78640da7e30182bf5f94911f64c6cd16",
+    "run.py": "a1e0a92411865524e9032e9bc28500768d8c8aa81dddd6e5c6bb90115809373c"
+  },
   "source_sha256": "9d4bbd89e3f84b0909196d8405146a2e626c9aff190c06806e40c05d6d70297f",
   "views": [
     {
       "path": "docs/screenshots/sequence.jpg",
       "description": "Actual isolated 989-packet capture: connection ladder and original packet bytes.",
       "width": 1425,
-      "height": 990,
-      "bytes": 94162,
-      "sha256": "7a7396c5c40ff46cbb1642ba594a50fb93d035f9cde7b96a0d658267472f8b69"
+      "height": 1238,
+      "bytes": 147593,
+      "sha256": "b71b9378d43122ff95cf0adcc0abf232df9ee527ea471b0b7c8743b1129d6752"
     },
     {
       "path": "docs/screenshots/zero-window.jpg",
       "description": "Actual receiver flow control: connection two and zero-window packet 25.",
       "width": 1425,
-      "height": 990,
-      "bytes": 107095,
-      "sha256": "fde93b064a3e67fbf9c6514facb6f6bb171b13f9849efee28d80dce2ad0354f4"
+      "height": 1238,
+      "bytes": 161834,
+      "sha256": "1ab670ac47f4f6e8460ddfff013719b2a101b0c631893d02fb5e9553e15fc3a3"
     },
     {
       "path": "docs/screenshots/observed-bytes.jpg",
       "description": "Actual first transfer: 196608 contiguous observed payload bytes.",
       "width": 1425,
-      "height": 990,
-      "bytes": 120562,
-      "sha256": "67112aba9b0803a2822e5aafdd5b6a6446014c35ab328aeaf0e3be9bf1cb9107"
+      "height": 1223,
+      "bytes": 165166,
+      "sha256": "1d1f73de98b2a219b4d005dae100af57fd585405e75051abcd4a3b869673932b"
     },
     {
       "path": "docs/screenshots/reset.jpg",
-      "description": "Actual local reset: connection three and source packet 989.",
-      "width": 1425,
-      "height": 990,
-      "bytes": 95967,
-      "sha256": "5955aae9f0efd02d2f99fc7b21e1598933672ee798b63021b3194a56c2d5d99f"
+      "description": "Actual local reset: connection three and source packet 989; 1280 by 720 viewport recapture (document width 1265).",
+      "width": 1265,
+      "height": 712,
+      "bytes": 72499,
+      "sha256": "d2257be5ddf21b0cb6e644f8c231a55dfdfc17c845f18422a91603bdc483ca38"
     },
     {
       "path": "docs/screenshots/metadata.jpg",
       "description": "Source SHA-256, interface and clock/analysis boundaries in running app.",
       "width": 1425,
       "height": 990,
-      "bytes": 67942,
-      "sha256": "3edb130cce8fdcd7041bbdeb56fa6d97218cc6b77730696fffc90a72b3fccfff"
+      "bytes": 76819,
+      "sha256": "8be67d3f2e5c6b976d7050e9697f582fb69cded042cb21a7cb82e1e0f8a282e2"
     },
     {
       "path": "docs/screenshots/mobile.jpg",
       "description": "Running app at a narrow viewport; internal ladder/byte scrolling is intentional.",
       "width": 375,
-      "height": 812,
-      "bytes": 29244,
-      "sha256": "628ded491d5444fd50c00cabe7c4d1e6e5b4a94d14531f2a3a9a9dc2f16f5078"
+      "height": 2295,
+      "bytes": 99904,
+      "sha256": "c51443f7e44ac7bef9e02691051ac3ac3ab1eaac23fd61a3ba65b821dacae7c4"
     }
   ],
   "recording": "Actual WebM is configured in CI browser artifacts; no local recording claimed."

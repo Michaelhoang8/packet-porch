@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-11-29T18:55:26.725181+00:00",
+  "verified_at": "2026-11-29T20:16:37.960698+00:00",
   "passed": true,
   "environment": {
     "platform": "Windows-11-10.0.26200-SP0",
@@ -15,7 +15,7 @@
         "--test-reporter=tap"
       ],
       "exit_code": 0,
-      "output_sha256": "5539a3da677f2ec168272600178d5ca6ffb256680ef5c12bae4c7230788a4faf",
+      "output_sha256": "4ff3e70e5fb9fab14346e7a7ba28717b70f7e137857d72e9941276582d32ed06",
       "tests": 40,
       "passed": 40
     },
@@ -43,7 +43,7 @@
         "-v"
       ],
       "exit_code": 0,
-      "output_sha256": "4d5c37cf3c339ac63b2ba75e2b505cdfd557b6e144b614763df866c11702bd54"
+      "output_sha256": "87d009d5c11f418e7600c8721ad1fbf33847ad24890e2b2d4d69f968068222e4"
     },
     {
       "name": "oracle",
@@ -52,23 +52,26 @@
         "scripts/verify_capture.py"
       ],
       "exit_code": 0,
-      "output_sha256": "c7191521573e99d6ab8b7c326f3df7736ee12f046bf80dfdaf7bb8c2e4c252e9"
+      "output_sha256": "f8583fd4da115f25e58f13dbd0f901e64eee045bd4387f53bbac51bcbe48d848"
     }
   ],
   "source_hash_format": "SHA-256 with CRLF normalized to LF",
   "source_hashes": {
-    "app.js": "bc32e0ffc62930d3f78c0a843291249b136c2c15ce5f1ed4dae373e30bd23488",
+    "app.js": "fdc31f20d98d2e537b075564080e47c0f44c22b244835f047061bbbfdb801f91",
+    "style.css": "971e03ac0b57ca1706905ccf42e5f233f511cbcb5804ebbec9989afc59dc2fa0",
+    "index.html": "3ec8368d0f31950bc166a3f827fb7cfa78640da7e30182bf5f94911f64c6cd16",
     "container.js": "4d5d890cec62c380612a25dc2dc27996f9ef5e3a7be5175c40c0eb5ac1537931",
     "core.js": "fdc4cef628cfaa627ad05fae120177eb2729902b0d00a6fcfab56b46890d9499",
     "tcp.js": "540db3d5d242070706157b6aac137d2fb59e857a9379932a453f673eadf02070",
     "worker.js": "f2faf99e94c25ea8527d3e01e2c0e9c4c7250b103189f6aa49423854b7d62c17",
-    "run.py": "95174b07fe22e60fa28fc53e10cab767fb69a166520262aaf0aef91bd6d52e9b",
+    "run.py": "a1e0a92411865524e9032e9bc28500768d8c8aa81dddd6e5c6bb90115809373c",
     "tests/core.test.js": "86368f4ff2cda94c643b7ab5f4933c7a0bdf528a399a9480daeb8cc1f33fade4",
     "tests/pcapng.test.js": "42a70659927b59b9a7d108ba4a2bec0d46ce4a722bbd28af16c0cd7f33ea4b19",
     "tests/tcp.test.js": "c9fcbdb39857cf47fae5206aae945043ff9714c697ff961094600dd076f01c31",
     "tests/worker.test.js": "c43b97337ba5cfb985701d616576218109c0aaa090d3c6e226fd70f3ef7bc2e9",
-    "tests/test_server.py": "98135f97e7377b02b7c8c8e639806ec37344ca9272f7388b1b07cad263c45401",
+    "tests/test_server.py": "1919a9aa5a5c049ff68e3cabd4fa8e976a5ec37aec3b5e6038adad446c161ca9",
     "scripts/verify_capture.py": "fe2cb9565d852cf19a71cd370561c833cdb703ba3f318d575bd3f369bc98603b"
   },
-  "browser_scope": "Local browser interaction is separate parent-agent CUA review. Playwright CI runner is authored, not executed by this local validator."
+  "browser_scope": "Local browser interaction is separate parent-agent CUA review. Playwright CI runner is authored, not executed by this local validator.",
+  "presentation": "Dark navy protocol workbench using locally bundled Sora and Roboto Mono; source hash entries include style.css and index.html. Fonts served as font/ttf and independently byte-matched over actual local HTTP. Browser recapture remains separate root-agent review."
 }

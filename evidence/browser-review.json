@@ -1,6 +1,6 @@
 {
-  "reviewed_at": "2026-11-29T18:55:24.121848+00:00",
-  "method": "Parent-agent interactive CUA browser review of running application, not automated Playwright execution.",
+  "reviewed_at": "2026-11-29T20:42:12.834895+00:00",
+  "method": "Parent-agent actual CUA interactions and JPEG capture of the running local app; no local Playwright execution.",
   "passed": true,
   "preview": "http://127.0.0.1:8896/",
   "desktop_viewport": [
@@ -13,20 +13,51 @@
   ],
   "mobile_document_width": 375,
   "document_overflow": false,
-  "internal_horizontal_scroll": "Ladder and hex regions intentionally scroll at narrow widths.",
-  "checks": [
-    "989 actual packets and3 connections load",
-    "Zero-window evidence navigates packet25; decoded window0",
-    "Selected zero-window ACK elapsed41.987ms observed",
-    "Reset evidence navigates packet989",
-    "Actual196608-byte downloaded direction1 payload independently SHA256 checked by parent",
-    "Actual downloaded JSON report independently equals current CLI capture and analysis",
-    "Metadata exposes exact capture hash",
-    "No browser warning/error logs in root review"
+  "font": {
+    "body": "Sora",
+    "local_font_loaded": true,
+    "data": "Roboto Mono"
+  },
+  "capture": {
+    "packets": 989,
+    "connections": 3,
+    "sha256": "9d4bbd89e3f84b0909196d8405146a2e626c9aff190c06806e40c05d6d70297f"
+  },
+  "current_dark_capture_checks": [
+    "Sequence: TCP connection 1, packet 1 and exact source bytes.",
+    "Zero window: TCP connection 2, packet 25, decoded window 0 and observed capture-to-ACK elapsed 41.987 ms.",
+    "Observed bytes: TCP connection 1, direction 48684 to 42101, 196,608 contiguous observed bytes.",
+    "Reset: TCP connection 3, packet 989.",
+    "Metadata: actual capture SHA and clock/interface boundaries.",
+    "Mobile: packet 989, 390 by 844 viewport, 375 px document; intentional ladder/byte-region horizontal scrolling only.",
+    "No warning or error console logs in final review."
   ],
-  "observed_payload_download_sha256": "ac077afd7df8ef85d6744524c3399241753b44dbed04d23cc5718bbf82cb4cfb",
-  "browser_report_sha256": "f0c54b8d02c40d2bb15f6fac0d45c7ac5e54435bf71bf39ca486383e4deda522",
-  "browser_report_bytes": 2227740,
+  "earlier_download_evidence": {
+    "reviewed_at": "2026-11-29T18:55:24.121848+00:00",
+    "scope": "Retained actual browser downloads from the earlier review, before the font/readability pass. Capture bytes and protocol engines are unchanged; these are not claimed as newly downloaded during the dark captures.",
+    "observed_payload_download_sha256": "ac077afd7df8ef85d6744524c3399241753b44dbed04d23cc5718bbf82cb4cfb",
+    "browser_report_sha256": "f0c54b8d02c40d2bb15f6fac0d45c7ac5e54435bf71bf39ca486383e4deda522",
+    "browser_report_bytes": 2227740,
+    "parent_independent_comparison": "Payload hash and JSON capture/analysis were independently reconciled by parent."
+  },
   "local_recording": false,
-  "ci_automation": "Authored; actual execution status comes from GitHub workflow/artifact, not this review."
+  "ci_automation": "Separate GitHub browser workflow and artifacts, not inferred from this CUA review.",
+  "desktop_viewport_note": "Most desktop views use 1440 by 1000. reset.jpg was recaptured at 1280 by 720 (document width 1265) after rejecting a malformed full-page capture.",
+  "reset_recapture": {
+    "viewport": [
+      1280,
+      720
+    ],
+    "document_width": 1265,
+    "scope": "Actual TCP connection 3 reset, packet 989; fresh decode 19.5 ms; original viewport JPEG replaces rejected full-page capture."
+  },
+  "stored_image_review": {
+    "method": "Read-only view_image inspection of original saved files by the implementing agent.",
+    "checked": [
+      "zero-window.jpg",
+      "observed-bytes.jpg",
+      "mobile.jpg"
+    ],
+    "result": "All three render coherent application layouts. Mobile retains intentionally horizontally scrollable packet and byte regions; no collapsed full-page layout observed."
+  }
 }
