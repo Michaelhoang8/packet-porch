@@ -57,8 +57,6 @@ No TCP implementation, VPN, WireGuard, NAT traversal, decryption, application-pr
 
 ## Job reference
 
-The live [Tailscale Software Engineer, Networking (Dataplane), Remote Canada](https://job-boards.greenhouse.io/tailscale/jobs/4732874005) posting was verified 2026-11-29. Networking diagnosis, protocol reasoning, reliability and documented testing informed this rebuild. The role asks significant networking experience and low-level language proficiency; it is a **stretch reference**, not evidence that this JavaScript/Python project covers the whole role. [Scope mapping](docs/job-source.json) · [Interview guide](docs/INTERVIEW.md).
-
 ## Verify
 
 ```sh

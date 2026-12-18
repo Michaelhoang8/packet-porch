@@ -140,12 +140,6 @@
       "hash_encoding": "utf8-lf"
     },
     {
-      "path": "docs/INTERVIEW.md",
-      "bytes": 3103,
-      "sha256": "3fdbac19accd00110487daa6568aa47d981c817ec6c61c9587d44ab3d727a1b8",
-      "hash_encoding": "utf8-lf"
-    },
-    {
       "path": "docs/PROVENANCE.md",
       "bytes": 3172,
       "sha256": "c858903441d685719aa528ccfe895a03d5a5c187b70c2ad64191dc230ac07d61",
@@ -161,12 +155,6 @@
       "path": "docs/THREAT-MODEL.md",
       "bytes": 1562,
       "sha256": "94564b0ce47ae2e1875b47dc46bf464e6dc7c453a33b1a2900bae29b404c71c0",
-      "hash_encoding": "utf8-lf"
-    },
-    {
-      "path": "docs/job-source.json",
-      "bytes": 1986,
-      "sha256": "b16391b6a96bcde3f579f8f5ab4a17f41a4e1d48e45273aea1098189bd1fd82b",
       "hash_encoding": "utf8-lf"
     },
     {
