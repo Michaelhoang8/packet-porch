@@ -55,8 +55,6 @@ The corpus demonstrates flow control and reset observations. Conflicting overlap
 
 No TCP implementation, VPN, WireGuard, NAT traversal, decryption, application-protocol decoder, transport checksum validation, packet replay or network monitoring service is claimed. [Architecture and interpretation limits](docs/ARCHITECTURE.md).
 
-## Job reference
-
 ## Verify
 
 ```sh
