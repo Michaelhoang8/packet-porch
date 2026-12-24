@@ -147,8 +147,8 @@
     },
     {
       "path": "docs/RUNBOOK.md",
-      "bytes": 2882,
-      "sha256": "892fe807acba86c3fd9c896298cc8a21af87366be1543dcc7eaf4d5fe301d965",
+      "bytes": 2886,
+      "sha256": "7cea334fbc7cff6e94c1b5b42d8a1599027f136df3f55bde691337946dee049e",
       "hash_encoding": "utf8-lf"
     },
     {
@@ -165,8 +165,8 @@
     },
     {
       "path": "docs/screenshots/manifest.json",
-      "bytes": 2693,
-      "sha256": "4bff43732ec976f3b4c542c1521345af1ddb229c69b02f2b76702e117fdda247",
+      "bytes": 2684,
+      "sha256": "eee08609d2146ce5f79d1aec72e3318acd350278a0fbdc72a783b65fc4b2fd7b",
       "hash_encoding": "utf8-lf"
     },
     {
@@ -219,8 +219,8 @@
     },
     {
       "path": "evidence/browser-review.json",
-      "bytes": 2887,
-      "sha256": "1b5c72e5edffde9667daec88cd71f631812f400c24a390c3177788876e6dc5b8",
+      "bytes": 2875,
+      "sha256": "021d9ed2f5288f3fb792e64cd6617e8e66ae81d502d936d95762e32ad9589455",
       "hash_encoding": "utf8-lf"
     },
     {
@@ -237,8 +237,8 @@
     },
     {
       "path": "evidence/validation.json",
-      "bytes": 3182,
-      "sha256": "faea1e105dae7e9fc83011ec9f90ea2826640df69f7d01aabec8c1bd869bc79c",
+      "bytes": 3170,
+      "sha256": "306fb84da52148c5149b8b5de30c52a4256f26bf546eca5b865b1a53c125336e",
       "hash_encoding": "utf8-lf"
     },
     {
@@ -267,20 +267,20 @@
     },
     {
       "path": "scripts/finalize_evidence.py",
-      "bytes": 4041,
-      "sha256": "f01b74d69c27e84fbee5a61409e4731692d32695c32594427a437fe7ebf35694",
+      "bytes": 4036,
+      "sha256": "1a203cd960edb14d9dc4ee2b8701c790b41af448d14360c788c5e321412e7a6f",
       "hash_encoding": "utf8-lf"
     },
     {
       "path": "scripts/validate.py",
-      "bytes": 3586,
-      "sha256": "37f175c20df6eed7b5a3d434cffcd6004748bd9b01c898613b8d4f580b35b039",
+      "bytes": 3577,
+      "sha256": "0d80ef88b3495889c6a071fd0e83ca38ddb1870d3429e43c40341876fe289ff3",
       "hash_encoding": "utf8-lf"
     },
     {
       "path": "scripts/verify_browser.py",
-      "bytes": 11161,
-      "sha256": "2b2b636cd6eb6774970d2111ec73cbd3e09028f508e27cd1c6a5da766a2e46f8",
+      "bytes": 11167,
+      "sha256": "e7b18412a20c32ce0b9b5af5489fa3a790c4895572f9eb99b6735edd6acc0b16",
       "hash_encoding": "utf8-lf"
     },
     {

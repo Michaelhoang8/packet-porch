@@ -72,6 +72,6 @@
     "tests/test_server.py": "1919a9aa5a5c049ff68e3cabd4fa8e976a5ec37aec3b5e6038adad446c161ca9",
     "scripts/verify_capture.py": "fe2cb9565d852cf19a71cd370561c833cdb703ba3f318d575bd3f369bc98603b"
   },
-  "browser_scope": "Local browser interaction is separate parent-agent CUA review. Playwright CI runner is authored, not executed by this local validator.",
-  "presentation": "Dark navy protocol workbench using locally bundled Sora and Roboto Mono; source hash entries include style.css and index.html. Fonts served as font/ttf and independently byte-matched over actual local HTTP. Browser recapture remains separate root-agent review."
+  "browser_scope": "Local browser interaction is separate browser review. Playwright CI runner is authored, not executed by this local validator.",
+  "presentation": "Dark navy protocol workbench using locally bundled Sora and Roboto Mono; source hash entries include style.css and index.html. Fonts served as font/ttf and independently byte-matched over actual local HTTP. Browser recapture remains separate browser review."
 }

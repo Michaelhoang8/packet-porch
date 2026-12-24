@@ -1,4 +1,4 @@
-"""CI browser regression and actual recording; local interactive QA uses CUA.
+"""CI browser regression and actual recording; local interactive QA uses a browser.
 
 Writes runtime/browser artifacts. Assertions test the running app, downloaded
 bytes and stale-read boundaries; screenshots alone are not a correctness oracle.

@@ -67,6 +67,6 @@ python scripts/verify_capture.py
 
 40 Node tests include 12 original classic-PCAP checks, 9 PCAPNG checks, 17 TCP checks and 2 actual worker-transport checks. The HTTP test verifies allowlisted assets, loopback Host handling, HEAD, CSP and source-path rejection. The independent oracle uses the committed capture, requires no capture capability and runs without network access.
 
-CI runs Node 22/24 on Linux and Node 24 on Windows, Docker/TShark reconciliation, and a pinned Chromium regression runner that saves downloads, screenshots and actual WebM recording as workflow artifacts. The browser runner is configured separately from local CUA review; consult workflow results for execution status. It checks source/payload hashes, evidence navigation, cancellation, malicious-looking interface names and 390/768/1440px layouts. [Runbook](docs/RUNBOOK.md) · [Threat model](docs/THREAT-MODEL.md).
+CI runs Node 22/24 on Linux and Node 24 on Windows, Docker/TShark reconciliation, and a pinned Chromium regression runner that saves downloads, screenshots and actual WebM recording as workflow artifacts. The browser runner is configured separately from local browser review; consult workflow results for execution status. It checks source/payload hashes, evidence navigation, cancellation, malicious-looking interface names and 390/768/1440px layouts. [Runbook](docs/RUNBOOK.md) · [Threat model](docs/THREAT-MODEL.md).
 
 Original source and generated traffic are [MIT licensed](LICENSE). Dependencies retain upstream licenses; no TShark/tcpdump binaries are vendored.

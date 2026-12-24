@@ -1,6 +1,6 @@
 {
   "reviewed_at": "2026-11-29T20:42:12.834895+00:00",
-  "method": "Parent-agent actual CUA interactions and JPEG capture of the running local app; no local Playwright execution.",
+  "method": "Browser interactions and JPEG capture of the running local app; no local Playwright execution.",
   "passed": true,
   "preview": "http://127.0.0.1:8896/",
   "desktop_viewport": [
@@ -41,7 +41,7 @@
     "parent_independent_comparison": "Payload hash and JSON capture/analysis were independently reconciled by parent."
   },
   "local_recording": false,
-  "ci_automation": "Separate GitHub browser workflow and artifacts, not inferred from this CUA review.",
+  "ci_automation": "Separate GitHub browser workflow and artifacts, not inferred from this browser review.",
   "desktop_viewport_note": "Most desktop views use 1440 by 1000. reset.jpg was recaptured at 1280 by 720 (document width 1265) after rejecting a malformed full-page capture.",
   "reset_recapture": {
     "viewport": [

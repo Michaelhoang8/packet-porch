@@ -1,4 +1,4 @@
-"""Hash original CUA screenshots and source/evidence inventory after review.
+"""Hash original browser screenshots and source/evidence inventory after review.
 
 Requires Pillow for image dimensions only; does not alter screenshot bytes.
 """
@@ -46,7 +46,7 @@ def main():
         )
     report = {
         "recorded_at": datetime.now(timezone.utc).isoformat(),
-        "method": "Original JPEG bytes from parent-agent CUA review after the dark Sora/Roboto Mono typography pass; no image editing.",
+        "method": "Original JPEG bytes from browser review after the dark Sora/Roboto Mono typography pass; no image editing.",
         "browser_review": "../../evidence/browser-review.json",
         "presentation_sha256": {
             name: digest(ROOT / name)

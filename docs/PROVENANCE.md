@@ -18,6 +18,6 @@ The Dockerfile pins official Python base bytes by digest, tcpdump 4.99.6-r1 and 
 
 ## Visual evidence
 
-`docs/screenshots/*.jpg` are parent-agent CUA captures of the running app, with view descriptions/dimensions/hashes recorded after capture. They are not mockups. CI separately produces actual screenshots and WebM as workflow artifacts; local execution of that automation is not claimed. `docs/workbench.png` is the retained historical interface.
+`docs/screenshots/*.jpg` are browser captures of the running app, with view descriptions/dimensions/hashes recorded after capture. They are not mockups. CI separately produces actual screenshots and WebM as workflow artifacts; local execution of that automation is not claimed. `docs/workbench.png` is the retained historical interface.
 
 The six current JPEGs were recaptured after the dark typography pass, with locally served Sora and Roboto Mono loaded. The earlier actual payload/report downloads remain retained and independently reconciled; they are not described as new downloads from this recapture. [Separated browser observations](../evidence/browser-review.json). Font binaries and original SIL OFL texts retain exact upstream bytes, source URLs and SHA-256 values in [the font manifest](../assets/fonts/sources.json).

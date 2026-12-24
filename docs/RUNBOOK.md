@@ -27,7 +27,7 @@ Replace the path with the checkout. No host network/interfaces, privileged mode,
 
 ## Browser CI and failures
 
-Playwright 1.58.0 on Ubuntu 24.04 starts its own loopback server, exercises the UI, verifies saved JSON/CSV/binary downloads, checks 390/768/1440px layouts and records WebM. It also checks delayed-read cancellation and an HTML-looking interface name. Artifacts live under `runtime/browser` and upload even on failure. Local interactive CUA review is separate.
+Playwright 1.58.0 on Ubuntu 24.04 starts its own loopback server, exercises the UI, verifies saved JSON/CSV/binary downloads, checks 390/768/1440px layouts and records WebM. It also checks delayed-read cancellation and an HTML-looking interface name. Artifacts live under `runtime/browser` and upload even on failure. Local interactive browser review is separate.
 
 | Symptom | Action |
 | --- | --- |

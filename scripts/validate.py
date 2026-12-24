@@ -98,7 +98,7 @@ def main():
             ).hexdigest()
             for name in source_files
         },
-        "browser_scope": "Local browser interaction is separate parent-agent CUA review. Playwright CI runner is authored, not executed by this local validator.",
+        "browser_scope": "Local browser interaction is separate browser review. Playwright CI runner is authored, not executed by this local validator.",
     }
     (ROOT / "evidence/validation.json").write_text(
         json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n"
