@@ -20,15 +20,15 @@ let selectedPacket = null,
 const shortEndpoint = (value) => value.replaceAll('[', '').replaceAll(']', '');
 const size = (value) => (value >= 1024 ? `${(value / 1024).toFixed(1)} KiB` : `${value} B`);
 const labels = {
-  handshake: 'Handshake',
-  'zero-window': 'Zero window',
-  reset: 'Reset',
-  'overlap-identical': 'Repeated bytes',
-  'overlap-conflict': 'Conflicting bytes',
-  'sequence-gap': 'Sequence gap',
-  'earlier-sequence': 'Earlier sequence',
-  'capture-truncation': 'Truncated data',
-  'connection-epoch': 'New SYN epoch',
+  handshake: 'Opening handshake',
+  'zero-window': 'No room left',
+  reset: 'Hung up',
+  'overlap-identical': 'Sent twice',
+  'overlap-conflict': 'Sent twice, but different',
+  'sequence-gap': 'Something missing',
+  'earlier-sequence': 'Out of order',
+  'capture-truncation': 'Cut short',
+  'connection-epoch': 'Started over',
 };
 
 function element(tag, text, className) {
@@ -90,7 +90,7 @@ function rail() {
           ),
           element(
             'span',
-            `${item.packetIds.length} packets · epoch ${item.epoch}`,
+            `${item.packetIds.length} packets`,
             'connection-packets',
           ),
         );
@@ -132,7 +132,7 @@ function ruler() {
         x2: x,
         y1: 12,
         y2: 28,
-        stroke: packet.id === selectedPacket ? '#f3ba7b' : '#426b83',
+        stroke: packet.id === selectedPacket ? '#c4175c' : '#c994b4',
         'stroke-width': packet.id === selectedPacket ? 3 : 1,
       }),
     );
@@ -146,7 +146,7 @@ function ruler() {
       cx: duration ? (packet.relativeMs / duration) * 896 + 2 : 2,
       cy: 8,
       r: 4,
-      fill: '#eeb06e',
+      fill: '#c4175c',
       role: 'button',
       tabindex: 0,
       'aria-label': `${labels[item.type]} packet ${packet.id}`,
@@ -168,7 +168,7 @@ function renderLadder(rows) {
         x2: x,
         y1: 0,
         y2: height,
-        stroke: '#375568',
+        stroke: '#d9a6bf',
         'stroke-dasharray': '3 5',
       }),
     );
@@ -199,17 +199,17 @@ function renderLadder(rows) {
       }),
     );
     group.append(
-      svg('text', { x: 9, y: y + 3, fill: '#9cb3c3' }, String(packet.id).padStart(4, '0')),
+      svg('text', { x: 9, y: y + 3, fill: '#5a2c55' }, String(packet.id).padStart(4, '0')),
     );
     group.append(
       svg(
         'text',
-        { x: 75, y: y + 3, fill: '#8faebe' },
+        { x: 75, y: y + 3, fill: '#5a2c55' },
         packet.relativeMs === null ? 'untimed' : `${packet.relativeMs.toFixed(3)}`,
       ),
     );
     const special = decoded?.events.length,
-      color = special ? '#edb77f' : packet.tcp?.payloadBytes ? '#87d3d5' : '#7da2b8';
+      color = special ? '#b04a00' : packet.tcp?.payloadBytes ? '#6a45d8' : '#8a5a82';
     group.append(
       svg('line', {
         x1: from,
@@ -231,14 +231,14 @@ function renderLadder(rows) {
         y: y - 10,
         width: 180,
         height: 17,
-        fill: packet.id === selectedPacket ? '#263c4b' : '#111a23',
+        fill: packet.id === selectedPacket ? '#f8cbdb' : '#fdf5f8',
       }),
     );
     group.append(svg('text', { x: 455, y: y + 3, fill: color, 'text-anchor': 'middle' }, caption));
     group.append(
       svg(
         'text',
-        { x: 720, y: y + 3, fill: '#9ab4c5' },
+        { x: 720, y: y + 3, fill: '#5a2c55' },
         decoded ? `seq ${decoded.relativeSequence}` : packet.protocol,
       ),
     );
@@ -292,17 +292,17 @@ function renderEvidence() {
       button.append(
         heading,
         element('span', item.description, 'event-description'),
-        element('span', `Evidence: ${item.evidencePacketIds.join(', ')}`, 'event-ids'),
+        element('span', `Packets ${item.evidencePacketIds.join(', ')}`, 'event-ids'),
       );
       button.onclick = () => inspect(item.packetId, true);
       return button;
     }),
   );
   if (!shown.length)
-    $('event-list').append(element('p', 'No derived events in this selection.', 'empty'));
+    $('event-list').append(element('p', 'Nothing unusual here.', 'empty'));
   if (events.length > 100)
     $('event-list').append(
-      element('p', 'First 100 events shown; report retains all events.', 'empty'),
+      element('p', 'Showing the first 100. The saved report has them all.', 'empty'),
     );
   const samples = current?.rttSamples || [],
     sample = samples.find(
@@ -311,12 +311,12 @@ function renderEvidence() {
   if (sample) {
     $('elapsed-value').textContent = `${sample.milliseconds.toFixed(3)} ms`;
     $('elapsed-note').textContent =
-      `Packets ${sample.sentPacketId} → ${sample.ackPacketId}. Capture-to-ACK elapsed; includes receiver and capture-vantage effects.`;
+      `Packets ${sample.sentPacketId} → ${sample.ackPacketId}. This counts the other computer’s reaction time too, not only the trip.`;
   } else {
     $('elapsed-value').textContent = samples.length ? `${samples.length}` : '—';
     $('elapsed-note').textContent = samples.length
-      ? 'Unambiguous observed samples. Select a data or ACK packet for its elapsed value.'
-      : 'No unambiguous sample in this selection.';
+      ? 'Replies that could be timed. Pick a packet to see its own.'
+      : 'No reply here can be timed.';
   }
 }
 
@@ -354,8 +354,8 @@ function render() {
   const rows = matches.slice(page * PAGE, page * PAGE + PAGE);
   if (selectedPacket === null && rows.length) selectedPacket = rows[0].id;
   $('connection-label').textContent = current
-    ? `TCP ${current.id.slice(4)} · interface ${current.interfaceId} · epoch ${current.epoch}`
-    : 'Capture overview';
+    ? `Connection ${current.id.slice(4)}`
+    : 'Everything';
   $('connection-title').textContent = current
     ? current.endpoints.map(shortEndpoint).join('  /  ')
     : `${capture.packets.length.toLocaleString()} captured packets`;
@@ -536,7 +536,7 @@ async function load(read, name, origin) {
       $('cancel').hidden = true;
       if (data.error) {
         document.body.dataset.state = capture ? 'ready' : 'empty';
-        $('status').textContent = `Read failed: ${data.error} Previous capture retained.`;
+        $('status').textContent = `Read failed: ${data.error} The last file is still open.`;
         return;
       }
       capture = data.result;
@@ -555,13 +555,13 @@ async function load(read, name, origin) {
       $('capture-size').textContent =
         `${size(raw.length)} · ${capture.packets.length.toLocaleString()} packets`;
       $('status').textContent =
-        `${capture.packets.length.toLocaleString()} packets decoded in ${data.milliseconds.toFixed(1)} ms · ${analysis.events.length} derived events${analysis.analysisLimited ? ' · analysis budget reached' : ''}`;
+        `${capture.packets.length.toLocaleString()} packets, ${analysis.events.length} worth a look${analysis.analysisLimited ? ', and the file was too tangled to finish' : ''}`;
       $('source-note').textContent =
         origin === 'controlled'
-          ? 'Actual isolated loopback capture · generated public payloads · no external traffic'
+          ? 'The example is real traffic, recorded inside one computer.'
           : origin === 'synthetic'
-            ? 'Synthetic edge-case fixture · documentation-only addresses'
-            : 'Local file · never uploaded';
+            ? 'Made-up packets that test odd cases'
+            : 'Your file. It never leaves this computer.';
       $('capture-summary').replaceChildren(
         ...[
           ['Duration', `${capture.summary.durationMs.toFixed(3)} ms`],
@@ -594,7 +594,7 @@ async function load(read, name, origin) {
     if (ticket !== revision) return;
     $('cancel').hidden = true;
     document.body.dataset.state = capture ? 'ready' : 'empty';
-    $('status').textContent = `Read failed: ${error.message} Previous capture retained.`;
+    $('status').textContent = `Read failed: ${error.message} The last file is still open.`;
   }
 }
 
@@ -626,7 +626,7 @@ $('file').onchange = (event) => {
     worker = null;
     $('cancel').hidden = true;
     document.body.dataset.state = capture ? 'ready' : 'empty';
-    $('status').textContent = 'File exceeds 8 MB. Previous capture retained.';
+    $('status').textContent = 'File exceeds 8 MB. The last file is still open.';
     return;
   }
   load(() => file.arrayBuffer(), file.name, 'local');
@@ -637,7 +637,7 @@ $('cancel').onclick = () => {
   worker = null;
   $('cancel').hidden = true;
   document.body.dataset.state = capture ? 'ready' : 'empty';
-  $('status').textContent = 'Read cancelled. Previous capture retained.';
+  $('status').textContent = 'Read cancelled. The last file is still open.';
 };
 $('search').oninput = () => {
   if (capture) rail();
@@ -714,7 +714,7 @@ $('export').onclick = () => {
 };
 $('capture-details').onclick = metadata;
 $('metadata-close').onclick = () => $('metadata').close();
-const edge = element('button', 'Load synthetic edge cases');
+const edge = element('button', 'Load made-up odd cases');
 edge.onclick = () => {
   $('metadata').close();
   load(() => demoCapture(), 'synthetic-edge-cases.pcap', 'synthetic');

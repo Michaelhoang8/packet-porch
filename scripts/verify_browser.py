@@ -10,6 +10,7 @@ import hashlib
 import json
 import struct
 import subprocess
+import sys
 import time
 import urllib.request
 from datetime import datetime, timezone
@@ -41,7 +42,7 @@ def main():
     OUTPUT.mkdir(parents=True, exist_ok=True)
     checks, errors = [], []
     server = subprocess.Popen(
-        ["python", "run.py", "--port", "8876"],
+        [sys.executable, "run.py", "--port", "8876"],
         cwd=ROOT,
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
@@ -77,7 +78,7 @@ def main():
             page.locator("#connection-list .connection").nth(1).click()
             expect(page.locator("#event-list .event")).to_have_count(4)
             page.locator("#event-list .event").filter(
-                has_text="Zero window"
+                has_text="No room left"
             ).first.click()
             expect(page.locator("#packet-title")).to_have_text("Packet 25 · TCP")
             expect(page.locator("#packet-fields")).to_contain_text("window 0")
@@ -156,7 +157,7 @@ def main():
             expect(page.locator("#capture-name")).to_have_text("local-tcp.pcapng")
             page.locator("#connection-list .connection").nth(2).click()
             expect(page.locator("#connection-state")).to_have_text("RESET")
-            page.locator("#event-list .event").filter(has_text="Reset").click()
+            page.locator("#event-list .event").filter(has_text="Hung up").click()
             expect(page.locator("#packet-title")).to_have_text("Packet 989 · TCP")
             checks.append("reset_evidence_navigates_packet_989")
             page.screenshot(path=str(OUTPUT / "reset.png"), full_page=True)
@@ -165,11 +166,11 @@ def main():
             expect(page.locator("#metadata-fields")).to_contain_text(
                 "9d4bbd89e3f84b0909196d8405146a2e626c9aff190c06806e40c05d6d70297f"
             )
-            page.get_by_role("button", name="Load synthetic edge cases").click()
+            page.get_by_role("button", name="Load made-up odd cases").click()
             expect(page.locator("#capture-name")).to_have_text(
                 "synthetic-edge-cases.pcap"
             )
-            expect(page.locator("#source-note")).to_contain_text("Synthetic")
+            expect(page.locator("#source-note")).to_contain_text("Made-up")
             checks.append("synthetic_fixture_label_is_distinct_from_actual_capture")
 
             untrusted_name = "<img src=x onerror=alert(1)>"

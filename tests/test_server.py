@@ -14,7 +14,9 @@ class StaticServerTests(unittest.TestCase):
             for path, expected in [
                 ("/", 200),
                 ("/demo.js", 200),
-                ("/assets/fonts/body.ttf", 200),
+                ("/slow/", 200),
+                ("/slow/page/text.woff2", 200),
+                ("/slow/samples/far.pcapng", 404),
                 ("/assets/fonts/mono.ttf", 200),
                 ("/assets/fonts/sources.json", 404),
                 ("/worker.js", 200),
@@ -38,7 +40,7 @@ class StaticServerTests(unittest.TestCase):
                 self.assertIn(
                     "connect-src 'self'", response.headers["Content-Security-Policy"]
                 )
-                if path.endswith(".pcapng"):
+                if path.endswith(".pcapng") and expected == 200:
                     self.assertEqual(
                         response.headers["Content-Type"], "application/octet-stream"
                     )

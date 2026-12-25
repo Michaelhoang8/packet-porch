@@ -1,72 +1,69 @@
-# Packet Porch
+# Packet Porch: whose fault is it slow?
 
-An offline PCAP/PCAPNG workbench for inspecting TCP conversations, exact packet evidence and observed payload bytes. Repeated bytes are not automatically retransmissions, sequence gaps are not automatically network loss, and capture-to-ACK elapsed time is not pure network RTT.
+Something took ages to load. Was it the server, the distance, a bad connection, or your own computer? This watches a recording of the network traffic and tells you who to blame.
 
-![Running app: connection sequence and packet bytes](docs/screenshots/sequence.jpg)
+![Boxes drive from a sender's garage to a pink house. The porch fills up with boxes, the sender has to stop, and the reader gets the blame](docs/slow.webp)
 
-## Use it
+Open [`slow/index.html`](slow/index.html) in a browser. Watch five slow downloads and make your guess before it gives the answer. Then drop in a recording of your own from Wireshark or tcpdump. The file never leaves your computer.
+
+There are four suspects:
+
+- **The sender** took too long to answer.
+- **The road** is too far or too narrow.
+- **The potholes** swallowed packets, so they had to be sent again.
+- **The reader** couldn't take the data in fast enough. Its porch filled up, and the sender had to stop.
+
+## How it works
+
+It starts at the last packet and walks backwards, asking what each one was waiting for. A packet waits for the reply that let it be sent, that reply waits for the packet before it, and so on back to the start. Each wait belongs to one suspect. Time that didn't hold anything up isn't blamed on anyone. The code is in [`slow/diagnose.js`](slow/diagnose.js).
+
+## Is it right?
+
+I made slow downloads on purpose and checked. Linux did the real talking, and [a small program](slow/lab/link.py) played the road between the two ends: it added distance, lost packets or slowed the line. To find the true culprit, I ran each download again with one problem removed at a time. Whichever fix saved the most time was guilty.
+
+| | Right | Too close to call |
+|---|---|---|
+| 100 new downloads with mixed problems | **89 of 92** | 8 |
+| 100 new downloads on wrecked lines that lose 8 to 20% | **52 of 68** | 32 |
+
+On wrecked lines, luck changes the outcome from one run to the next, so the true culprit is fuzzy too. Every push to this repo also [makes 30 new downloads](.github/workflows/test.yml) and checks the answers.
+
+## Look inside every packet
+
+![Packet viewer showing a conversation between two computers, with the moment the receiver ran out of room marked](docs/viewer.png)
+
+The other half of this project opens a recording and shows each packet, down to its bytes. It points out things worth a look, like a full receiver, a hang-up or missing data. It can also put a file back together from its pieces.
 
 ```sh
 python run.py
 ```
 
-Open <http://127.0.0.1:8000>. Python 3.10+; no application dependencies or build step. The initial capture contains genuine TCP traffic generated inside an isolated Linux container. Opening another capture reads it in a browser worker; there is no upload endpoint or interface sniffing in the app.
+Then open <http://127.0.0.1:8000>. You need Python 3.10 or newer, with nothing to install.
 
-- Select a connection, then a packet in the sequence diagram or table.
-- Select evidence to jump to its exact packet and contributing packet IDs.
-- Inspect TCP header/payload regions in the paged hex/ASCII view.
-- Use **Observed bytes** to reconstruct one direction. Export is refused for holes, conflicting bytes, truncation or incomplete analysis.
-- Export source-hash-bound JSON, or CSV for the current packet filter. Invalid/cancelled replacements preserve the loaded capture.
+The example is 989 real packets. [TShark](evidence/tshark-reconciliation.json), the tool behind Wireshark, reads the same file in the tests and agrees on every one.
 
-## Running-app views
-
-| Flow control | Reconstructed payload |
-| --- | --- |
-| ![Actual zero-window observation](docs/screenshots/zero-window.jpg) | ![Actual observed stream bytes](docs/screenshots/observed-bytes.jpg) |
-
-| Connection reset | Narrow layout |
-| --- | --- |
-| ![Reset evidence at packet 989](docs/screenshots/reset.jpg) | ![Running app at a narrow viewport](docs/screenshots/mobile.jpg) |
-
-[Capture metadata](docs/screenshots/metadata.jpg) · [Screenshot provenance](docs/PROVENANCE.md). Screenshots depict the running application. The earlier [workbench image](docs/workbench.png) and [13-record sample](docs/sample.pcap) remain historical artifacts; the sample is synthetic and labeled separately in the app.
-
-## Actual capture and independent verification
-
-The trace was captured on 2026-11-29 using tcpdump 4.99.6 in Docker with `--network none`, listening only to container loopback ports 42101–42103. Scenarios: ordinary transfer, a receiver delaying reads with a small receive buffer, and an intentional local reset. All payloads are public literals generated by this project; no unrelated or external traffic was collected.
-
-| Measured result | Retained evidence |
-| --- | --- |
-| 989 packets, 3 TCP connections, 536,517 captured bytes | [Capture provenance](captures/provenance.json) |
-| 3 zero windows: packets 25, 27, 31; 1 RST: packet 989 | [TShark reconciliation](evidence/tshark-reconciliation.json) |
-| 485 capture-to-ACK samples agree with TShark | Same reconciliation; no real-world accuracy claim |
-| 196,608-byte and 274,432-byte transfers match sender/receiver SHA-256 | Independent Python reconstruction from TShark fields |
-
-TShark 4.6.9 supplies expected packet metadata, stream partitions and timing. Separate Python sequence-byte reconstruction compares payloads against sender hashes; it does not import the app parser. All 989 timestamps, lengths, addresses, ports, sequence/ACK values, flags and windows agree. Source PCAPNG: 570,240 bytes, SHA-256 `9d4bbd89e3f84b0909196d8405146a2e626c9aff190c06806e40c05d6d70297f`.
-
-The corpus demonstrates flow control and reset observations. Conflicting overlap, gaps, wraparound, malformed files and exhausted budgets use explicitly constructed test fixtures. This is not a representative production traffic benchmark.
-
-## Engineering scope
-
-- **Containers:** original classic PCAP 2.4 API/tests preserved; PCAPNG 1.0 sections in both byte orders, section-local interfaces, Enhanced/Simple Packet Blocks, timestamp resolution and signed offsets. Exact rational timestamps preserve binary/sub-nanosecond resolutions. Untimed blocks stay untimed.
-- **Decoding:** Ethernet/VLAN, IPv4/IPv6, TCP/UDP, ICMP metadata; PCAPNG also accepts Linux cooked v1/v2 and raw IP. Fragmented datagrams are not reassembled. Unknown link types retain bytes with an explicit undecoded result.
-- **TCP:** epochs separated by section/interface/VLAN; SYN/FIN sequence consumption; nearest-reference 32-bit unwrap; negotiated window scale; byte-for-byte overlaps; coverage gaps; handshake/reset/close observations; conservative ACK elapsed samples.
-- **Bounds:** 8 MiB input, 10,000 packets, 50,000 blocks, 64 sections, 1,024 interfaces and options per block, 2,000,000 overlap comparisons. Exhaustion disables affected stream exports.
-- **Presentation:** connection rail, time ruler, message ladder, source bytes and evidence navigation. Escaped text, cancellable workers and revision checks. Dark navy interface with locally bundled Sora and Roboto Mono under the SIL Open Font License. No font CDN, third-party scripts or analytics. [Font sources and hashes](assets/fonts/sources.json).
-
-No TCP implementation, VPN, WireGuard, NAT traversal, decryption, application-protocol decoder, transport checksum validation, packet replay or network monitoring service is claimed. [Architecture and interpretation limits](docs/ARCHITECTURE.md).
-
-## Verify
+## Run the checks
 
 ```sh
 npm test
 npm run check
-python -m unittest discover -s tests -p "test_*.py" -v
-docker build -f capture/Dockerfile -t packet-porch-capture:4.6.9 .
-python scripts/verify_capture.py
+python -m unittest discover -s tests -v
+python -m slow.build                              # rebuild the page
+sudo python3 slow/lab/trials.py 40 --seed 7       # new slow downloads, Linux only
 ```
 
-40 Node tests include 12 original classic-PCAP checks, 9 PCAPNG checks, 17 TCP checks and 2 actual worker-transport checks. The HTTP test verifies allowlisted assets, loopback Host handling, HEAD, CSP and source-path rejection. The independent oracle uses the committed capture, requires no capture capability and runs without network access.
+<details>
+<summary>Good to know</summary>
 
-CI runs Node 22/24 on Linux and Node 24 on Windows, Docker/TShark reconciliation, and a pinned Chromium regression runner that saves downloads, screenshots and actual WebM recording as workflow artifacts. The browser runner is configured separately from local browser review; consult workflow results for execution status. It checks source/payload hashes, evidence navigation, cancellation, malicious-looking interface names and 390/768/1440px layouts. [Runbook](docs/RUNBOOK.md) · [Threat model](docs/THREAT-MODEL.md).
+- It can't tell a long road from a narrow one. Both count as the road.
+- It doesn't know why a server is slow, only that it was.
+- Start recording before the download starts. The opening handshake shows how far away the other side is.
+- Files can be up to 8 MB or 10,000 packets. It reads `.pcap` and `.pcapng`.
+- It doesn't decrypt anything, and it can't record traffic itself.
+- The local server only answers requests from your own computer.
 
-Original source and generated traffic are [MIT licensed](LICENSE). Dependencies retain upstream licenses; no TShark/tcpdump binaries are vendored.
+More detail: [how the viewer is built](docs/ARCHITECTURE.md), [running and recording](docs/RUNBOOK.md), [security notes](docs/THREAT-MODEL.md).
+
+</details>
+
+[MIT licensed](LICENSE). Typefaces: DynaPuff, Figtree and Roboto Mono (SIL Open Font License).

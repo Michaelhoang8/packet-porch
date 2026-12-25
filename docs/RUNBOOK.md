@@ -6,14 +6,14 @@
 python run.py --port 8896
 npm test
 npm run check
-python -m unittest discover -s tests -p "test_*.py" -v
+python -m unittest discover -s tests -v
 docker build -f capture/Dockerfile -t packet-porch-capture:4.6.9 .
 python scripts/verify_capture.py
 ```
 
 Only the preview is long-running; stop it with Ctrl+C. The verifier creates/removes an unprivileged network-disabled TShark container and does **not** regenerate traffic. Temporary CSV/app output goes to ignored `runtime/`; compact evidence goes to `evidence/tshark-reconciliation.json`.
 
-The classic capture has identical content/timestamps to the PCAPNG. Open file can compare them. Metadata shows source hash/interface clocks. The separate synthetic 13-packet fixture has a visible label.
+The classic capture has identical content/timestamps to the PCAPNG. Open file can compare them. 
 
 ## Recreate traffic deliberately
 
@@ -27,7 +27,7 @@ Replace the path with the checkout. No host network/interfaces, privileged mode,
 
 ## Browser CI and failures
 
-Playwright 1.58.0 on Ubuntu 24.04 starts its own loopback server, exercises the UI, verifies saved JSON/CSV/binary downloads, checks 390/768/1440px layouts and records WebM. It also checks delayed-read cancellation and an HTML-looking interface name. Artifacts live under `runtime/browser` and upload even on failure. Local interactive browser review is separate.
+Playwright 1.58.0 on Ubuntu 24.04 starts its own loopback server, exercises the UI, verifies saved JSON/CSV/binary downloads, checks 390/768/1440px layouts and records WebM. It also checks delayed-read cancellation and an HTML-looking interface name. Artifacts live under `runtime/browser` and upload even on failure.
 
 | Symptom | Action |
 | --- | --- |
@@ -41,3 +41,13 @@ Playwright 1.58.0 on Ubuntu 24.04 starts its own loopback server, exercises the 
 | Bundled capture unavailable | Check asset/CSP allowlist and HTTP test |
 
 No database, credentials or persistent case state exist. Browser captures remain in memory until replacement/navigation; explicit downloads are user-owned files.
+
+## Make slow downloads on purpose
+
+`slow/lab/link.py` needs Linux and root, and runs in a private network namespace with no way out. It carries packets between the two ends of a real TCP connection and can add distance, lose packets or slow the line.
+
+```sh
+sudo unshare -n python3 slow/lab/link.py out.pcapng --trip 80 --loss 0.02 --think 0.5 --nap 0.01
+node slow/lab/read.mjs out.pcapng
+sudo python3 slow/lab/trials.py 40 --seed 7
+```

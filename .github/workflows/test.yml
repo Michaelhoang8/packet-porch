@@ -27,6 +27,16 @@ jobs:
       - run: node --test
       - run: npm run check
       - run: python -m unittest discover -s tests -v
+  fresh-trials:
+    # Make 30 brand-new slow downloads with random problems, and check the blame against the truth.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: sudo env "PATH=$PATH" python3 slow/lab/trials.py 30 --seed ${{ github.run_number }} --out /tmp/fresh.json --need 0.8
   capture-oracle:
     runs-on: ubuntu-24.04
     timeout-minutes: 15

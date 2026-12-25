@@ -236,7 +236,7 @@ export function analyzeTCP(capture, raw) {
     ) {
       connection.handshake.ack = packet.id;
       connection.state = 'ESTABLISHED';
-      event(connection, packet, 'handshake', 'Observed SYN, SYN/ACK and final ACK.', [
+      event(connection, packet, 'handshake', 'Both sides said hello and agreed to talk.', [
         connection.handshake.syn,
         connection.handshake.synAck,
       ]);
@@ -248,7 +248,7 @@ export function analyzeTCP(capture, raw) {
         connection,
         packet,
         'zero-window',
-        'Receiver advertises a zero window; this is flow control, not proof of packet loss.',
+        'The receiver has no space left and asks for a pause. Nothing is lost.',
       );
     if (
       packet.truncated ||

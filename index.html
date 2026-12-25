@@ -3,23 +3,23 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#111a23" />
-    <title>Packet Porch — Capture inspection</title>
+    <meta name="theme-color" content="#ffb1c9" />
+    <title>Packet Porch</title>
     <link rel="stylesheet" href="style.css" />
     <script type="module" src="app.js"></script>
   </head>
   <body>
     <header class="topbar">
       <a class="brand" href="/"><span aria-hidden="true" class="brand-mark">▥</span>Packet Porch</a
-      ><span class="local">Offline capture inspector</span>
+      ><span class="local"><a href="/slow/">Whose fault is it slow?</a></span>
       <nav>
-        <button id="sample">Open local capture</button
+        <button id="sample">Open the example</button
         ><label class="open-file"
           >Open file<input
             id="file"
             type="file"
             accept=".pcap,.pcapng,application/octet-stream" /></label
-        ><button id="export" disabled>Export report</button>
+        ><button id="export" disabled>Save a report</button>
       </nav>
     </header>
     <div class="capture-bar">
@@ -30,7 +30,7 @@
       <span id="capture-size"></span><button id="cancel" hidden>Cancel read</button>
     </div>
     <p class="status" id="status" role="status">
-      Open a PCAP or PCAPNG file, or inspect the included controlled capture.
+      Open a .pcap or .pcapng file, or look through the example.
     </p>
     <main class="workbench">
       <aside class="connections" aria-label="Capture connections">
@@ -46,7 +46,7 @@
         </button>
         <div id="connection-list"></div>
         <div class="capture-summary" id="capture-summary"></div>
-        <button id="capture-details">Capture metadata</button>
+        <button id="capture-details">About this file</button>
       </aside>
       <section class="analysis" aria-label="Packet analysis">
         <div class="connection-heading">
@@ -67,16 +67,16 @@
         </div>
         <div class="view-toolbar">
           <div class="view-tabs" role="group" aria-label="Analysis view">
-            <button data-view="sequence" aria-pressed="true">Sequence</button
+            <button data-view="sequence" aria-pressed="true">Conversation</button
             ><button data-view="packets" aria-pressed="false">Packets</button
-            ><button data-view="stream" aria-pressed="false">Observed bytes</button>
+            ><button data-view="stream" aria-pressed="false">What was sent</button>
           </div>
           <label class="packet-filter"
             ><span class="sr-only">Filter packets</span
             ><select id="packet-filter">
               <option value="all">All packets</option>
-              <option value="evidence">With evidence</option>
-              <option value="data">With payload</option>
+              <option value="evidence">Worth a look</option>
+              <option value="data">Carrying data</option>
             </select></label
           >
         </div>
@@ -118,7 +118,7 @@
                 <option value="0">Endpoint A to B</option>
                 <option value="1">Endpoint B to A</option>
               </select></label
-            ><button id="stream-download" disabled>Export observed bytes</button>
+            ><button id="stream-download" disabled>Save these bytes</button>
           </div>
           <p id="stream-status"></p>
           <pre id="stream-preview"></pre>
@@ -152,27 +152,27 @@
       </section>
       <aside class="evidence" aria-label="Connection evidence">
         <div class="rail-heading">
-          <h2>Evidence</h2>
+          <h2>Worth a look</h2>
           <span id="event-count">0</span>
         </div>
         <div id="event-list"></div>
         <div class="elapsed-panel">
-          <h3>ACK elapsed</h3>
+          <h3>Reply times</h3>
           <p id="elapsed-value">—</p>
-          <p id="elapsed-note">No unambiguous sample selected.</p>
+          <p id="elapsed-note">Pick a packet to see how long its reply took.</p>
         </div>
         <p class="scope-note">
-          Observed capture order. Gaps and repeated bytes do not establish network loss.
+          A gap or a repeat doesn’t always mean a packet was lost.
         </p>
       </aside>
     </main>
     <footer>
-      <span id="source-note">Captures stay in this browser.</span
-      ><span>PCAP / PCAPNG · 8 MB / 10,000 packets</span>
+      <span id="source-note">Files stay in this browser.</span
+      ><span>Up to 8 MB or 10,000 packets</span>
     </footer>
     <dialog id="metadata">
       <div class="dialog-head">
-        <h2>Capture metadata</h2>
+        <h2>About this file</h2>
         <button id="metadata-close" aria-label="Close capture metadata">×</button>
       </div>
       <dl id="metadata-fields"></dl>

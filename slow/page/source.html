@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Whose fault is it slow?</title>
+<style>
+@font-face{font-family:Show;src:url(data:font/woff2;base64,@@SHOW@@) format("woff2");font-weight:400 700}
+@font-face{font-family:Text;src:url(data:font/woff2;base64,@@TEXT@@) format("woff2");font-weight:300 900}
+:root{--pink:#ffb1c9;--hot:#f0407f;--ink:#3a1136;--cream:#fff7f9;--sender:#6a45d8;--road:#f08a12;--lost:#d81f2a;--reader:#0d8a74}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--pink);color:var(--ink);font:480 1.14rem/1.5 Text,sans-serif}
+h1,h2,h3{font-family:Show,sans-serif;font-weight:700;margin:0;line-height:1;text-wrap:balance}
+h1{font-size:clamp(3rem,8vw,7.4rem);letter-spacing:-.02em}
+h2{font-size:clamp(2rem,4.2vw,3.5rem);letter-spacing:-.01em}
+p{margin:.8rem 0;max-width:62ch;text-wrap:pretty}
+.in{max-width:1400px;margin:auto;padding:0 clamp(16px,4vw,48px)}
+.top{padding-top:clamp(20px,3.4vw,46px)}
+.top p{font-size:1.3rem;max-width:50ch}
+button,.file{font:700 1.12rem/1.15 Text;min-height:52px;padding:12px 20px;border:3px solid var(--ink);background:#fff;color:var(--ink);border-radius:14px;cursor:pointer}
+button:hover,.file:hover{background:var(--ink);color:#fff}
+:focus-visible{outline:4px solid #2a4bff;outline-offset:3px}
+.cases{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 18px}
+.cases button[aria-pressed=true]{background:var(--ink);color:#fff}
+#scene{position:relative;border:5px solid var(--ink);border-radius:26px;overflow:hidden;background:#d9f1ff}
+#scene svg{display:block;width:100%;height:auto}
+#scene canvas{position:absolute;inset:0;width:100%;height:100%}
+.clock{position:absolute;left:50%;top:16px;transform:translateX(-50%);background:#fff;border:3px solid var(--ink);border-radius:99px;padding:7px 22px;font:700 1.6rem/1 Show;font-variant-numeric:tabular-nums;white-space:nowrap}
+.under{display:flex;gap:16px 28px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:12px 0 0;font-weight:600}
+.ask{margin:26px 0 0}
+.who{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.who button{text-align:left;padding:16px 18px;line-height:1.3;font-weight:560;font-size:1.05rem}
+.who b{display:block;font:700 1.5rem/1.1 Show;margin-bottom:4px}
+.who button.guilty{background:var(--c);border-color:var(--c);color:#fff}
+.who button.said:not(.guilty){text-decoration:line-through;opacity:.75}
+#verdict{background:#fff;border-radius:22px;padding:clamp(18px,3vw,34px);margin-top:20px}
+#verdict h2{color:var(--c)}
+#verdict p{font-size:1.2rem}
+.strip{display:flex;height:66px;border-radius:12px;overflow:hidden;margin:20px 0 10px;position:relative}
+.strip i{display:block;background:var(--c)}
+.keys{display:flex;flex-wrap:wrap;gap:6px 26px;font-weight:650;margin:0;padding:0;list-style:none}
+.keys li::before{content:"";display:inline-block;width:.95em;height:.95em;border-radius:4px;background:var(--c);margin-right:.45em;vertical-align:-.1em}
+section{padding:clamp(46px,6vw,90px) 0}
+.own{background:var(--ink);color:#fff;margin-top:clamp(40px,5vw,70px)}
+.own .file{display:inline-flex;align-items:center;background:var(--hot);border-color:var(--hot);color:#2a0720;margin-top:8px}
+.own .file:hover{background:#fff}
+.own.over{background:#6a45d8}
+#list{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:12px}
+#list button{width:100%;text-align:left;border-color:#fff;display:grid;grid-template-columns:minmax(210px,1.1fr) 2fr minmax(170px,.7fr);gap:18px;align-items:center}
+#list .strip{height:34px;margin:0}
+.white{background:var(--cream);padding-bottom:30px}
+.sums{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,4vw,56px);margin-top:26px}
+.sums b{font:700 clamp(3rem,6vw,5rem)/.95 Show;display:block;color:var(--hot);letter-spacing:-.02em}
+a{color:inherit}
+footer{background:var(--cream);padding:1px 0 54px;font-size:1.04rem}
+@media(max-width:820px){.who{grid-template-columns:1fr 1fr;gap:9px}.who button{padding:13px}.who b{font-size:1.25rem}.sums{grid-template-columns:1fr}#list button{grid-template-columns:1fr;gap:8px}.clock{font-size:1.2rem;padding:6px 15px;top:10px}}
+</style>
+<div class="in top">
+<h1>Whose fault is it slow?</h1>
+<p>Something took ages to load. Was it the server, the distance, a bad connection, or your own computer? Watch the packets arrive and make your guess.</p>
+<div class="cases" id="cases"></div>
+<div id="scene"><div id="art"></div><canvas id="move" role="img" aria-label="Packets driving from the sender to the reader’s porch"></canvas><div class="clock" id="clock">0.00 s</div></div>
+<div class="under"><span id="slow"></span><button id="again">Play again</button></div>
+<div class="ask" id="ask"><h2 id="q">Who do you blame?</h2><div class="who" id="who"></div></div>
+<div id="verdict" hidden aria-live="polite"></div>
+</div>
+<section class="own" id="own"><div class="in"><h2>Try it on your own slow connection</h2>
+<p>Record it with Wireshark or tcpdump, then drop the file here. It never leaves your computer. Start recording before you load the page, so the opening handshake is in there.</p>
+<label class="file" tabindex="0" id="pick">Choose a .pcap or .pcapng file<input type="file" id="file" accept=".pcap,.pcapng,.cap" hidden></label>
+<p id="fileSay" aria-live="polite"></p><ul id="list"></ul></div></section>
+<section class="white"><div class="in"><h2>How it knows</h2>
+<p>It starts at the last packet and walks backwards, always asking the same thing: what was this one waiting for? A packet waits for the reply that let it be sent. That reply waits for the packet before it, and so on back to the start. Whoever each wait belongs to gets the blame.</p>
+<div class="sums"><p><b>89 of 92</b>correct on slow downloads it had never seen. I found the true culprit by running each download again with one problem removed at a time.</p><p><b>52 of 68</b>correct on wrecked connections that lose 8 to 20 packets in every 100. Luck changes how those turn out, so even the true culprit is fuzzy.</p><p><b>Real TCP</b>in every recording. Linux did the talking. My program only played the road: it added distance, lost packets and slowed things down.</p></div>
+</div></section>
+<footer><div class="in"><p>It can’t tell a long road from a narrow one, and it doesn’t know why a server is slow. If a recording starts halfway through, it has to guess the distance.</p><p><a href="https://github.com/Michaelhoang8/packet-porch">How it works, and how to look inside every packet</a></p></div></footer>
+<script type="module">
+const SAMPLES=@@SAMPLES@@;
+@@CODE@@
+</script>
+</html>

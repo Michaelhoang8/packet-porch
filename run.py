@@ -8,7 +8,9 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent
 ASSETS = {
-    "/assets/fonts/body.ttf": ("assets/fonts/body.ttf", "font/ttf"),
+    "/slow/": ("slow/index.html", "text/html"),
+    "/slow/page/show.woff2": ("slow/page/show.woff2", "font/woff2"),
+    "/slow/page/text.woff2": ("slow/page/text.woff2", "font/woff2"),
     "/assets/fonts/mono.ttf": ("assets/fonts/mono.ttf", "font/ttf"),
     "/demo.js": ("demo.js", "text/javascript"),
     "/worker.js": ("worker.js", "text/javascript"),
@@ -51,7 +53,10 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header(
             "Content-Security-Policy",
-            "default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; connect-src 'self'",
+            # The slow page is one self-contained file, so its own script, styles and fonts sit inside it.
+            "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; frame-ancestors 'none'; base-uri 'none'; connect-src 'self'"
+            if asset and asset[0].startswith("slow/index")
+            else "default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; connect-src 'self'",
         )
         self.end_headers()
         if self.command != "HEAD":
